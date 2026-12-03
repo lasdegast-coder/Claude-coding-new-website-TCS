@@ -1573,3 +1573,30 @@ a.partner-logo:hover { opacity: .7; }
   accent-color: var(--forest-600); cursor: pointer;
 }
 
+
+/* Laatste nieuws: kaartje over de rechterbovenhoek van de hero-foto, linkt naar nieuws.html */
+.hero-news {
+  position: absolute; z-index: 3; top: -106px; right: -40px;
+  width: min(430px, 96%);
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 14px 10px 10px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--sh-md); text-decoration: none;
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur);
+}
+.hero-news:hover, .hero-news:focus-visible { transform: translateY(-2px); box-shadow: var(--sh-lg); border-color: var(--line-strong); }
+.hero-news-img { width: 104px; height: 104px; flex: none; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-sm); }
+.hero-news-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hero-news-label { display: inline-flex; align-items: center; gap: 7px; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--primary); }
+.hero-news-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.hero-news-title { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 600; line-height: 1.25; }
+.hero-news-text { font-size: .78rem; line-height: 1.4; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hero-news-meta { font-size: .72rem; color: var(--text-muted); }
+.hero-news-arrow { flex: none; color: var(--primary); }
+@media (max-width: 1240px) { .hero-news { right: -16px; } }
+@media (max-width: 960px) {
+  .hero-news { position: relative; top: auto; right: auto; width: 100%; margin-bottom: 16px; }
+  .hero-news-img { width: 76px; height: 76px; }
+  .hero-news-text { display: none; }
+}

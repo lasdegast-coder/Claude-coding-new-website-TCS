@@ -127,3 +127,7 @@ Afvinken voordat de site op thermalcompostsystems.nl live gaat:
 - [x] **Invulplekken weghalen.** Alle plekken met `class="ph"` zijn weg. De quote van
       Bob Duindam is helemaal uit landgoed.html verwijderd.
 - [x] **`sitemap.xml` bijwerken.** Bevat nu alle 18 paginas, Nederlands en Engels.
+
+## Laatste nieuws op de homepage
+
+In de hero van `index.html` en `en/index.html` staat een kaartje `.hero-news` met het nieuwste bericht (foto, titel, eerste zin, datum en bron). Het vult zich niet vanzelf: pas het in beide bestanden aan bij elk nieuw bericht bovenaan de nieuwspagina.
