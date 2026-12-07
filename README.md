@@ -131,3 +131,7 @@ Afvinken voordat de site op thermalcompostsystems.nl live gaat:
 ## Laatste nieuws op de homepage
 
 In de hero van `index.html` en `en/index.html` staat een kaartje `.hero-news` met het nieuwste bericht (foto, titel, eerste zin, datum en bron). Het vult zich niet vanzelf: pas het in beide bestanden aan bij elk nieuw bericht bovenaan de nieuwspagina.
+
+## Lettertype van de koppen
+
+Fraunces staat op de site zelf in `assets/fonts/fraunces.woff2` en wordt bovenaan `styles.css` geladen. Alleen Inter (lopende tekst) komt nog van Google Fonts. Times New Roman staat bewust niet in de terugvalreeks.

@@ -1,3 +1,12 @@
+/* Fraunces staat op de site zelf (assets/fonts), zodat de koppen niet van Google afhangen */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/fraunces.woff2") format("woff2");
+}
+
 /* =================================================================
    THERMAL COMPOST SYSTEMS — Stylesheet
    Style: Organic Biophilic, premium & professional
@@ -44,7 +53,7 @@
   --accent: var(--forest-700);
 
   /* Typography */
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Spacing scale (8pt) */
@@ -315,9 +324,9 @@ textarea:focus-visible {
 }
 .hero-title {
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.3rem, 4.9vw, 3.75rem);
-  line-height: 1.02;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 3.9vw, 3.25rem);
+  line-height: 1.08;
   letter-spacing: -.02em;
   color: var(--forest-800);
   margin-bottom: var(--sp-4);
@@ -1595,9 +1604,12 @@ a.partner-logo:hover { opacity: .7; }
 .hero-news-meta { font-size: .72rem; color: var(--text-muted); }
 .hero-news-arrow { flex: none; color: var(--primary); }
 @media (max-width: 1240px) { .hero-news { right: -16px; } }
-@media (min-width: 961px) { .hero-visual { margin-top: 64px; } }
+@media (min-width: 961px) { .hero-visual { margin-top: 84px; } }
 @media (max-width: 960px) {
   .hero-news { position: relative; top: auto; right: auto; width: 100%; margin-bottom: 16px; }
   .hero-news-img { width: 76px; height: 76px; }
   .hero-news-text { display: none; }
 }
+
+/* Kop van de hero: elke zin op één regel, ook op smalle telefoons */
+@media (max-width: 880px) { .hero-title { font-size: clamp(1.7rem, 8.6vw, 2.6rem); } }
