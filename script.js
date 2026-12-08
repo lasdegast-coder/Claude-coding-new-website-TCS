@@ -486,7 +486,7 @@
     if (window.innerWidth < 1100) { root.style.removeProperty('--fit'); return; }
     var header = document.querySelector('.site-header');
     var room = window.innerHeight - (header ? header.offsetHeight : 72);
-    var k = Math.max(0.76, Math.min(0.9, (room - 24) / 1095));
+    var k = Math.max(0.76, Math.min(0.9, (room - 24) / 1040));
     root.style.setProperty('--fit', k.toFixed(3));
   }
   setFit();

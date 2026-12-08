@@ -1707,5 +1707,7 @@ a.partner-logo:hover { opacity: .7; }
 @media (min-width: 1100px) {
   .materials > .container,
   .materials ~ section > .container { zoom: var(--fit, .88); }
-  .materials { padding-top: clamp(28px, 3.5vw, 56px); }
+  .materials { padding-top: clamp(28px, 3.5vw, 56px); padding-bottom: 0; }
+  .materials-render { margin-bottom: -14px; }
+  .energy { padding-top: 14px; }
 }
