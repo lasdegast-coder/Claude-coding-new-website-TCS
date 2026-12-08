@@ -1711,3 +1711,10 @@ a.partner-logo:hover { opacity: .7; }
   .materials-render { margin-bottom: -14px; }
   .energy { padding-top: 14px; }
 }
+
+/* Hero op laptops en monitoren: meer lucht boven de vinkjes en de hero reikt tot onder in het venster */
+@media (min-width: 961px) {
+  .hero { min-height: min(calc(100vh - var(--header-h)), 980px); display: flex; align-items: center; }
+  .hero > .hero-inner { width: 100%; }
+  .hero-points { margin-top: 56px; }
+}
