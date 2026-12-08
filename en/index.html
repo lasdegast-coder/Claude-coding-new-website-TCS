@@ -38,7 +38,7 @@
 
   <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="../styles.css?v=98" />
+  <link rel="stylesheet" href="../styles.css?v=99" />
   <!-- Mark JS as available so reveal-animations only hide content when JS can reveal it -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -174,62 +174,98 @@
       </div>
     </section>
 
-    <!-- ================= HET SYSTEEM (incl. wat het aan werk kost) ================= -->
-    <section class="section system" id="systeem">
-      <div class="container system-layout">
-        <div class="system-info reveal" data-reveal>
+    <!-- ================= MATERIALS ================= -->
+    <section class="section materials" id="materials">
+      <div class="container">
+        <div class="materials-head reveal" data-reveal>
+          <p class="eyebrow">Residual streams</p>
+          <h2 class="materials-title">These residues can&nbsp;be&nbsp;used:</h2>
+        </div>
+        <ul class="materials-grid reveal" data-reveal>
+          <li class="material">
+            <span class="material-media"><img src="../assets/photos/materialen/maaisel.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Verge and meadow cuttings</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="../assets/photos/materialen/glastuinbouw.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Greenhouse crop residues</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="../assets/photos/materialen/snoeihout.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Prunings</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="../assets/photos/materialen/mest.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Manure</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="../assets/photos/materialen/voerresten.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Crop and feed residues</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="../assets/photos/materialen/riet.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Reed</span>
+          </li>
+        </ul>
+        <svg class="materials-lines" viewBox="0 0 1200 250" aria-hidden="true"><path d="M100 0 V42 A36 36 0 0 0 136 78 H561.5 A16 16 0 0 1 577.5 94 V250" /><path d="M1100 0 V42 A36 36 0 0 1 1064 78 H638.5 A16 16 0 0 0 622.5 94 V250" /><path d="M300 0 V33 A36 36 0 0 0 336 69 H561.5 A25 25 0 0 1 586.5 94 V250" /><path d="M900 0 V33 A36 36 0 0 1 864 69 H638.5 A25 25 0 0 0 613.5 94 V250" /><path d="M500 0 V24 A36 36 0 0 0 536 60 H561.5 A34 34 0 0 1 595.5 94 V250" /><path d="M700 0 V24 A36 36 0 0 1 664 60 H638.5 A34 34 0 0 0 604.5 94 V250" /></svg>
+        <img class="materials-render" src="../assets/photos/render-systeem.png" alt="Cross-section of the container with compost" loading="lazy" width="1500" height="602" />
+      </div>
+    </section>
+
+    <!-- ================= HET SYSTEEM: maximale energie terug ================= -->
+    <section class="section energy" id="systeem">
+      <div class="container">
+        <div class="energy-head reveal" data-reveal>
           <p class="eyebrow">The system</p>
-          <h2 class="section-title">A complete installation that runs itself</h2>
-          <p class="section-lead">
-            Composting chamber, heat exchange, aeration and control are integrated into one 40ft high-cube container. Ready to use, with no permanent construction on your site.
-          </p>
+          <h2 class="energy-title">The thermal compost system maximises the energy return.</h2>
+          <p class="section-lead">A heap of manure or grass cuttings heats up all by itself. In an open heap, that heat goes to waste. This system does four things differently.</p>
+        </div>
 
-          <dl class="spec-list">
-            <div class="spec-row">
-              <dt>In</dt>
-              <dd>Organic residual streams: crop residues, green waste, manure</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Out</dt>
-              <dd>Continuous heat plus unique compost</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Needed</dt>
-              <dd>30 m&sup2; of space and a single socket</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Not needed</dt>
-              <dd>Gas or a heavy grid connection</dd>
-            </div>
-          </dl>
+        <ol class="energy-steps energy-steps--4 reveal" data-reveal>
+          <li class="energy-step">
+            <span class="energy-num">01</span>
+            <h3>Far more active</h3>
+            <p>An open heap only heats up when the weather is right. Here we keep air and moisture at their optimum day and night, so activity is many times higher.</p>
+          </li>
+          <li class="energy-step">
+            <span class="energy-num">02</span>
+            <h3>All the way through</h3>
+            <p>In an open heap, only the core gets hot. The edges stay cold, the top dries out and the bottom gets waterlogged. Here, every cubic metre is at work.</p>
+          </li>
+          <li class="energy-step">
+            <span class="energy-num">03</span>
+            <h3>Nothing escapes</h3>
+            <p>Out in the open, the heat is lost to the air. The container is enclosed and insulated, so the energy released can be put to work.</p>
+          </li>
+          <li class="energy-step">
+            <span class="energy-num">04</span>
+            <h3>Latent heat recovered</h3>
+            <p>A compost heap steams. Most of its heat is in that steam. The heat exchanger uses the phase change to recover that latent heat as well.</p>
+          </li>
+        </ol>
 
-          <div class="system-actions">
-          <a href="compost.html" class="btn btn-primary">
-            More about the compost
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="energy-proof reveal" data-reveal>Dutch trade magazine Veehouderij Techniek, October 2026: <q>more efficient than a biomeiler</q> (translated). <a href="news.html">Read the news <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+
+        <div class="yield-grid reveal" data-reveal>
+          <a class="yield yield--warmth" href="system.html">
+            <span class="yield-label">For your building</span>
+            <h3>Heat</h3>
+            <p>Hot water day and night, right through the winter.</p>
+            <span class="yield-more">More about the technology <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <a href="system.html" class="btn btn-ghost">
-            More about the technology
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="yield yield--compost" href="compost.html">
+            <span class="yield-label">For the soil</span>
+            <h3>Compost</h3>
+            <p>Stable, nutrient-rich compost that brings life back into the soil.</p>
+            <span class="yield-more">More about the compost <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
-        </div>
 
-        <div class="system-work reveal" data-reveal>
-          <p class="eyebrow">What it costs you in work</p>
-          <article class="step">
-            <span class="step-num">Daily</span>
-            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 8a4 4 0 100 8 4 4 0 000-8Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-            <h3>Nothing to do</h3>
-            <p>The control system monitors temperature and process automatically and adjusts where needed. No daily round, no manual operation.</p>
-          </article>
-          <article class="step">
-            <span class="step-num">2 to 6 times a year</span>
-            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M3 12h18M3 12l4-4M3 12l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 18v-2a2 2 0 00-2-2H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Half a day</h3>
-            <p>Compost out, new residual streams in. With a loader one person does that in half a day per system.</p>
-          </article>
-        </div>
+        <dl class="energy-facts reveal" data-reveal>
+          <div class="energy-fact"><dt>Needed</dt><dd>12 &times; 2.5 m of space and a single socket</dd></div>
+          <div class="energy-fact"><dt>Not needed</dt><dd>Gas or an upgraded grid connection</dd></div>
+          <div class="energy-fact"><dt>Your time</dt><dd>Half a day, 2 to 6 times a year</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -393,8 +429,8 @@
     <section class="section section--alt roi">
       <div class="container">
         <div class="section-head reveal" data-reveal>
-          <p class="eyebrow">Calculate your saving</p>
-          <h2 class="section-title">What does a system deliver for you?</h2>
+          <p class="eyebrow">Often, it even pays for itself</p>
+          <h2 class="section-title" style="text-wrap: balance;">Fully sustainable energy.<br />It needn&rsquo;t even cost more.</h2>
           <p class="section-lead">Fill in your situation for an indication of your annual saving and payback period. Every assumption is visible and adjustable.</p>
         </div>
 

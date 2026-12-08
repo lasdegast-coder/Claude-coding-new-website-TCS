@@ -38,7 +38,7 @@
 
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=98" />
+  <link rel="stylesheet" href="styles.css?v=99" />
   <!-- Mark JS as available so reveal-animations only hide content when JS can reveal it -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -176,63 +176,98 @@
       </div>
     </section>
 
-    <!-- ================= HET SYSTEEM (incl. wat het aan werk kost) ================= -->
-    <section class="section system" id="systeem">
-      <div class="container system-layout">
-        <div class="system-info reveal" data-reveal>
+    <!-- ================= MATERIALEN ================= -->
+    <section class="section materials" id="materialen">
+      <div class="container">
+        <div class="materials-head reveal" data-reveal>
+          <p class="eyebrow">Reststromen</p>
+          <h2 class="materials-title">Deze resten kunt&nbsp;u&nbsp;gebruiken:</h2>
+        </div>
+        <ul class="materials-grid reveal" data-reveal>
+          <li class="material">
+            <span class="material-media"><img src="assets/photos/materialen/maaisel.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Berm- en natuurmaaisel</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="assets/photos/materialen/glastuinbouw.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Glastuinbouwresten</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="assets/photos/materialen/snoeihout.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Snoeihout</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="assets/photos/materialen/mest.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Mest</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="assets/photos/materialen/voerresten.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Landbouw- en voerresten</span>
+          </li>
+          <li class="material">
+            <span class="material-media"><img src="assets/photos/materialen/riet.jpg" alt="" loading="lazy" width="700" height="700" /></span>
+            <span class="material-name">Riet</span>
+          </li>
+        </ul>
+        <svg class="materials-lines" viewBox="0 0 1200 250" aria-hidden="true"><path d="M100 0 V42 A36 36 0 0 0 136 78 H561.5 A16 16 0 0 1 577.5 94 V250" /><path d="M1100 0 V42 A36 36 0 0 1 1064 78 H638.5 A16 16 0 0 0 622.5 94 V250" /><path d="M300 0 V33 A36 36 0 0 0 336 69 H561.5 A25 25 0 0 1 586.5 94 V250" /><path d="M900 0 V33 A36 36 0 0 1 864 69 H638.5 A25 25 0 0 0 613.5 94 V250" /><path d="M500 0 V24 A36 36 0 0 0 536 60 H561.5 A34 34 0 0 1 595.5 94 V250" /><path d="M700 0 V24 A36 36 0 0 1 664 60 H638.5 A34 34 0 0 0 604.5 94 V250" /></svg>
+        <img class="materials-render" src="assets/photos/render-systeem.png" alt="Doorsnede van de container met compost" loading="lazy" width="1500" height="602" />
+      </div>
+    </section>
+
+    <!-- ================= HET SYSTEEM: maximale energie terug ================= -->
+    <section class="section energy" id="systeem">
+      <div class="container">
+        <div class="energy-head reveal" data-reveal>
           <p class="eyebrow">Het systeem</p>
-          <h2 class="section-title">Een complete installatie die zichzelf draait</h2>
-          <p class="section-lead">
-            Composteerruimte, warmtewisseling, beluchting en regeling zitten geïntegreerd in
-            één 40ft high-cube container. Klaar voor gebruik, zonder vaste bouw op uw terrein.
-          </p>
+          <h2 class="energy-title">Het hoogthermische compostsysteem levert maximale energie terug.</h2>
+          <p class="section-lead">Een hoop mest of maaisel wordt vanzelf warm. Bij een open hoop gaat die warmte verloren. Dit systeem pakt dat op vier punten anders aan.</p>
+        </div>
 
-          <dl class="spec-list">
-            <div class="spec-row">
-              <dt>Erin</dt>
-              <dd>Organische reststromen (gewasresten, groenafval, mest)</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Eruit</dt>
-              <dd>Continue warmte + unieke compost</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Nodig</dt>
-              <dd>30 m&sup2; ruimte en &eacute;&eacute;n stopcontact</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Niet nodig</dt>
-              <dd>Gas of zware netaansluiting</dd>
-            </div>
-          </dl>
+        <ol class="energy-steps energy-steps--4 reveal" data-reveal>
+          <li class="energy-step">
+            <span class="energy-num">01</span>
+            <h3>Intensieve afbraak</h3>
+            <p>Een open hoop broeit alleen als het weer meezit. Hier sturen we lucht en vocht continu naar een optimum. Daardoor verloopt de afbraak vele malen intensiever.</p>
+          </li>
+          <li class="energy-step">
+            <span class="energy-num">02</span>
+            <h3>In het hele volume</h3>
+            <p>In een open hoop broeit alleen de kern. De rand blijft koud, de bovenkant droogt uit en onderin wordt het te nat. Hier broeit het hele volume.</p>
+          </li>
+          <li class="energy-step">
+            <span class="energy-num">03</span>
+            <h3>Niets lekt weg</h3>
+            <p>In de open lucht vervliegt de warmte. De container is gesloten en ge&iuml;soleerd. De energie die vrijkomt, kan zo worden benut.</p>
+          </li>
+          <li class="energy-step">
+            <span class="energy-num">04</span>
+            <h3>Ook de damp benut</h3>
+            <p>Een composthoop dampt. In die damp zit de meeste warmte. Door middel van faseovergang benut de warmtewisselaar ook die latente warmte.</p>
+          </li>
+        </ol>
 
-          <div class="system-actions">
-          <a href="compost.html" class="btn btn-primary">
-            Meer over de compost
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="energy-proof reveal" data-reveal>Vakblad Veehouderij Techniek, oktober 2026: <q>Effici&euml;nter dan biomeiler</q>. <a href="nieuws.html">Naar het nieuws <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+
+        <div class="yield-grid reveal" data-reveal>
+          <a class="yield yield--warmth" href="het-systeem.html">
+            <span class="yield-label">Voor uw gebouw</span>
+            <h3>Warmte</h3>
+            <p>Continu warm water, ook &rsquo;s nachts en in de winter.</p>
+            <span class="yield-more">Meer over de techniek <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <a href="het-systeem.html" class="btn btn-ghost">
-            Meer over de techniek
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="yield yield--compost" href="compost.html">
+            <span class="yield-label">Voor de bodem</span>
+            <h3>Compost</h3>
+            <p>Stabiele, voedingsrijke compost die leven terugbrengt in de bodem.</p>
+            <span class="yield-more">Meer over de compost <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
-        </div>
 
-        <div class="system-work reveal" data-reveal>
-          <p class="eyebrow">Wat het u aan werk kost</p>
-          <article class="step">
-            <span class="step-num">Dagelijks</span>
-            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 8a4 4 0 100 8 4 4 0 000-8Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-            <h3>Niets te doen</h3>
-            <p>De regeling bewaakt temperatuur en proces automatisch en stuurt bij waar nodig. Geen dagelijkse ronde, geen handmatige bediening.</p>
-          </article>
-          <article class="step">
-            <span class="step-num">2 tot 6 keer per jaar</span>
-            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M3 12h18M3 12l4-4M3 12l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 18v-2a2 2 0 00-2-2H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Een halve dag</h3>
-            <p>Compost eruit, nieuwe reststromen erin. Met een shovel doet één persoon dat in een halve dag per systeem.</p>
-          </article>
-        </div>
+        <dl class="energy-facts reveal" data-reveal>
+          <div class="energy-fact"><dt>Nodig</dt><dd>12 &times; 2,5 m ruimte en &eacute;&eacute;n stopcontact</dd></div>
+          <div class="energy-fact"><dt>Niet nodig</dt><dd>Gas of zware netaansluiting</dd></div>
+          <div class="energy-fact"><dt>Uw werk</dt><dd>Een halve dag, 2 tot 6 keer per jaar</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -396,8 +431,8 @@
     <section class="section section--alt roi">
       <div class="container">
         <div class="section-head reveal" data-reveal>
-          <p class="eyebrow">Bereken uw besparing</p>
-          <h2 class="section-title">Wat levert een systeem u op?</h2>
+          <p class="eyebrow">Vaak verdient u zelfs uw investering weer terug</p>
+          <h2 class="section-title" style="text-wrap: balance;">Volledig duurzame energie.<br />Hoeft niet eens duurder te zijn.</h2>
           <p class="section-lead">Vul uw situatie in voor een indicatie van uw jaarlijkse besparing en terugverdientijd. Alle aannames zijn zichtbaar en aanpasbaar.</p>
         </div>
 
