@@ -681,8 +681,26 @@ textarea:focus-visible {
   margin-top: var(--sp-5); padding-top: var(--sp-5);
   border-top: 1px solid rgba(255,255,255,.1);
 }
-.footer-eu-badge { background: #fff; border-radius: var(--r-sm); padding: 10px 14px; flex-shrink: 0; }
-.footer-eu-badge img { display: block; height: 38px; width: auto; }
+.footer-eu-logos { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; max-width: 100%; }
+.footer-eu-badge { display: block; background: #fff; border-radius: var(--r-sm); padding: 10px 14px; flex-shrink: 0; }
+/* 52px: de vlag zelf wordt dan 45px, meer dan de 1 cm minimum uit de EU-regels en
+   groter dan ons eigen logo (42px). De regels eisen dat het EU-embleem minstens zo
+   groot is als het grootste andere logo. */
+.footer-eu-badge img { display: block; height: 52px; width: auto; max-width: 100%; }
+/* Provincielogo naast het EU-embleem. De vlag in het EU-embleem is 45px hoog,
+   het provincielogo blijft daaronder, want het embleem moet minstens zo groot zijn. */
+.footer-eu-badge--partner img { height: 42px; }
+.footer-eu p a { color: rgba(255,255,255,.85); text-decoration: underline; }
+.footer-eu p a:hover { color: #fff; }
+
+/* Projectpagina Samenwerken aan Innovatie: logoregel bovenaan. Ook hier blijft het
+   provincielogo kleiner dan de vlag in het EU-embleem (86 procent van de beeldhoogte). */
+.eu-project-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 0 0 var(--sp-5); }
+.eu-project-logos img { display: block; height: 64px; width: auto; max-width: 100%; }
+.eu-project-logos img.eu-project-partner { height: 52px; }
+.eu-project-doelen { list-style: disc; padding-left: 1.3em; }
+.eu-project-doelen li { margin-bottom: 6px; }
+@media (max-width: 620px) { .eu-project-logos img { height: 52px; } .eu-project-logos img.eu-project-partner { height: 42px; } }
 .footer-eu p { font-size: .82rem; line-height: 1.55; color: rgba(255,255,255,.6); max-width: 62ch; margin: 0; }
 @media (max-width: 620px) { .footer-eu { gap: var(--sp-3); } }
 

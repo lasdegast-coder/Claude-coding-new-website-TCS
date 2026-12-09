@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="preload" href="../../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../styles.css?v=103" />
+  <link rel="stylesheet" href="../../styles.css?v=105" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -80,7 +80,16 @@
         </div>
         <a href="../index.html#calculator">Calculate</a>
         <a href="../news.html">News</a>
-        <a href="../about.html">About us</a>
+        <div class="nav-drop">
+          <a href="../about.html" class="nav-drop-trigger">
+            About us
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-drop-menu">
+            <a href="../about.html">About us</a>
+            <a href="../project-biomeiler-2.html">Cooperation for Innovation EU Project</a>
+          </div>
+        </div>
       </nav>
       <a href="../index.html#contact" class="btn btn-primary btn-sm nav-cta">Book a call</a>
       <div class="lang-switch"><a href="../../praktijkvoorbeelden/landgoed.html" hreflang="nl" lang="nl" aria-label="Bekijk deze pagina in het Nederlands">NL</a><span class="lang-actief" aria-current="true">EN</span></div>
@@ -99,6 +108,7 @@
       <a href="../index.html#calculator">Calculate your saving</a>
       <a href="../news.html">News</a>
       <a href="../about.html">About us</a>
+      <a class="mobile-sub" href="../project-biomeiler-2.html">Cooperation for Innovation EU Project</a>
       <a href="../index.html#contact" class="btn btn-primary">Book a call</a>
       <div class="lang-switch"><a href="../../praktijkvoorbeelden/landgoed.html" hreflang="nl" lang="nl" aria-label="Bekijk deze pagina in het Nederlands">NL</a><span class="lang-actief" aria-current="true">EN</span></div>
     </div>
@@ -192,18 +202,21 @@
         <a href="../index.html#voor-wie">Who it is for</a>
         <a href="../index.html#faq">FAQ</a>
                 <a href="../index.html#contact">Contact</a>
+        <a href="../project-biomeiler-2.html">EU project</a>
         <a href="../privacy.html">Privacy</a>
       </nav>
     </div>
-    <!-- Subsidieverantwoording: het EU-embleem en deze zin zijn doorgaans verplicht
-         zolang het project loopt. Staat op elke pagina, dus altijd vindbaar. -->
+    <!-- Subsidieverantwoording EIP Biomeiler 2.0: EU-embleem met "Co-funded by the
+         European Union", provincielogo en een link naar de projectpagina. Verplicht zolang het
+         project loopt. Het EU-embleem moet minstens even groot blijven als het provincielogo. -->
     <div class="container footer-eu">
-      <div class="footer-eu-badge">
-        <img src="../../assets/logos/funded-by-eu.png" alt="Funded by the European Union" loading="lazy" />
-      </div>
-      <p>This project is co-funded by the European Agricultural Fund for Rural
-         Development: Europe investing in rural areas. Together we work on renewable
-         energy from compost and circular farming practices.</p>
+      <a class="footer-eu-logos" href="../project-biomeiler-2.html" aria-label="About project Biomeiler 2.0">
+        <span class="footer-eu-badge"><img src="../../assets/logos/co-funded-eu.png" alt="Co-funded by the European Union" loading="lazy" /></span>
+        <span class="footer-eu-badge footer-eu-badge--partner"><img src="../../assets/logos/provincie-utrecht.jpg" alt="Province of Utrecht" loading="lazy" /></span>
+      </a>
+      <p>Project Biomeiler 2.0 is co-funded by the European Union, through the European
+         Agricultural Fund for Rural Development (EAFRD), and by the Province of Utrecht, under the
+         Dutch EIP scheme Samenwerken aan innovatie. <a href="../project-biomeiler-2.html">More about the project</a></p>
     </div>
 
     <div class="container footer-bottom">
