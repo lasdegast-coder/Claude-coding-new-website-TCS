@@ -1736,3 +1736,8 @@ a.partner-logo:hover { opacity: .7; }
   .hero > .hero-inner { width: 100%; }
   .hero-points { margin-top: 56px; }
 }
+
+/* Rekenhulp: het meelopende resultaatvak rekent met de schaal van de blokken (--fit), anders wordt de knop onderaan afgesneden */
+@media (min-width: 1100px) and (min-height: 1000px) {
+  .roi-results { top: calc(90px / var(--fit, .88)); max-height: calc((100vh - 110px) / var(--fit, .88)); }
+}
