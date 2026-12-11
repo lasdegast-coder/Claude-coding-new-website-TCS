@@ -1738,6 +1738,6 @@ a.partner-logo:hover { opacity: .7; }
 }
 
 /* Rekenhulp: het meelopende resultaatvak rekent met de schaal van de blokken (--fit), anders wordt de knop onderaan afgesneden */
-@media (min-width: 1100px) and (min-height: 1000px) {
-  .roi-results { top: calc(90px / var(--fit, .88)); max-height: calc((100vh - 110px) / var(--fit, .88)); }
+@media (min-width: 1100px) {
+  .roi-results { position: sticky; overflow-y: auto; top: calc(90px / var(--fit, .88)); max-height: calc((100vh - 110px) / var(--fit, .88)); }
 }
