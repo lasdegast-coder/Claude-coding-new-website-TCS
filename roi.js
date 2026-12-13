@@ -67,7 +67,11 @@
   // bij 8 stookmaanden en 138.400 bij 12. Nathan, 12 dec 2026: we zetten niet zo hoog in en
   // rekenen met 78 % daarvan: 72.000 kWh bij 8 stookmaanden, 108.000 bij 12 (afgerond op 100).
   const WARMTE_MARGE = 0.78;
-  const kwhVoor = (maanden) => Math.round(KWH_PER_FILL * WARMTE_MARGE * maanden / MONTHS_PER_FILL / 100) * 100;
+  // Veehouder (Nathan, 13 dec 2026): het voorbeeld rekent met 82.000 kWh bij 8 stookmaanden
+  // (123.000 bij 12), 15 euro verwerkingskosten per m³ mest en zonder compostwaarde, zodat de
+  // uitkomst vooral van de warmte afhangt.
+  const WARMTE_MARGE_VEE = 82000 / 92300;
+  const kwhVoor = (maanden) => Math.round(KWH_PER_FILL * (seg() === 'vee' ? WARMTE_MARGE_VEE : WARMTE_MARGE) * maanden / MONTHS_PER_FILL / 100) * 100;
 
   // CO₂: koolstof die in de compost wordt vastgelegd in plaats van te vervluchtigen.
   // m³ × kg droge stof per m³ × C-gehalte × C niet verdampt × C→CO₂
@@ -104,8 +108,7 @@
       modules: 'Aanbevolen modules', co2: 'Vermeden CO₂', tonJr: ' ton/jr',
       eia: 'EIA-voordeel', nettoInv: 'Netto', metEia: 'met EIA', zonder: 'zonder', en: 'en', gasgroei: 'gasprijsstijging',
       noteBasis: 'Indicatie op basis van uw invoer en de getoonde aannames.',
-      noteGas: (g) => `Gasprijsstijging boven inflatie: ${g}% per jaar.`,
-      noteEiaZin: (a, v) => `De Energie-investeringsaftrek (EIA) is meegerekend: ${a}% aftrek van de winst, tegen ${v}% vennootschapsbelasting. Of een investering in aanmerking komt, beoordeelt RVO.`,
+      noteEiaZin: 'De Energie-investeringsaftrek (EIA) is meegerekend.',
       noteSubsidie: 'Subsidie (SDE++/ISDE) is <strong>niet</strong> meegerekend.',
       noteSubsidieKan: 'Subsidie (SDE++/ISDE) is <strong>niet</strong> meegerekend en kan de terugverdientijd verder verkorten.',
       bEia: 'Belastingvoordeel EIA:', bNetto: 'Netto investering:', bEiaUit: 'niet meegerekend',
@@ -142,8 +145,7 @@
       modules: 'Recommended modules', co2: 'Avoided CO₂', tonJr: ' tonnes/yr',
       eia: 'EIA benefit', nettoInv: 'Net', metEia: 'with EIA', zonder: 'without', en: 'and', gasgroei: 'gas price rise',
       noteBasis: 'An indication based on your input and the assumptions shown.',
-      noteGas: (g) => `Real gas price rise: ${g}% a year.`,
-      noteEiaZin: (a, v) => `The Dutch Energy Investment Allowance (EIA) is included: a ${a}% deduction from profit, at ${v}% corporation tax. Whether an investment qualifies is decided by RVO, the Netherlands Enterprise Agency.`,
+      noteEiaZin: 'The Dutch Energy Investment Allowance (EIA) is included.',
       noteSubsidie: 'Subsidy (SDE++/ISDE) is <strong>not</strong> included.',
       noteSubsidieKan: 'Subsidy (SDE++/ISDE) is <strong>not</strong> included and can shorten the payback period further.',
       bEia: 'EIA tax benefit:', bNetto: 'Net investment:', bEiaUit: 'not included',
@@ -202,7 +204,14 @@
   // Verwerkingskosten per soort reststroom: mest 35 per m³, groen- en snoeiafval
   // meestal geen (blijft op het terrein), overig 28 per m³ (Nathan, 13 dec 2026: versoberd;
   // eerder 10 cent per kg, ongeveer 45 per m³).
+  // Mest bij de veehouder: 15 per m³ (voorbeeld veehouder, Nathan, 13 dec 2026).
   const PROC_PER_TYPE = { mest: 35, groen: 0, overig: 28 };
+  const PROC_MEST_VEE = 15;
+  // Compostwaarde per m³ input: bij de veehouder 0 in het voorbeeld, anders 17,50.
+  const COMPOST_PER_SEG = { vee: 0, terrein: 17.5, kas: 17.5 };
+  const compostInput = document.getElementById('a-compostval');
+  let compostTouched = false;
+  if (compostInput) compostInput.addEventListener('input', () => { compostTouched = true; });
   const procInput = document.getElementById('roi-proc');
   let procTouched = false;
   if (procInput) procInput.addEventListener('input', () => { procTouched = true; });
@@ -254,12 +263,13 @@
     if (zomer) zomer.hidden = stookmaanden() >= 12;
     if (gasInput && !gasTouched) vulIn(gasInput, GAS_PER_SEG[seg()] || 20000);
     if (priceInput && !priceTouched) vulIn(priceInput, (GAS_PRICE_PER_SEG[seg()] || 1.65).toFixed(2));
+    if (compostInput && !compostTouched) vulIn(compostInput, COMPOST_PER_SEG[seg()] ?? 17.5);
     if (typeInput && !typeTouched) {
       const t = TYPE_PER_SEG[seg()] || 'geen';
       [...typeInput.options].forEach((o) => { o.selected = o.defaultSelected = (o.value === t); });
     }
     const soort = typeInput ? typeInput.value : 'geen';
-    if (procInput && !procTouched && soort in PROC_PER_TYPE) vulIn(procInput, PROC_PER_TYPE[soort]);
+    if (procInput && !procTouched && soort in PROC_PER_TYPE) vulIn(procInput, seg() === 'vee' && soort === 'mest' ? PROC_MEST_VEE : PROC_PER_TYPE[soort]);
 
     const type = document.getElementById('roi-type').value;
     const hasFeed = type !== 'geen';
@@ -529,7 +539,7 @@
         if (el.type === 'checkbox') el.checked = el.defaultChecked;
         else el.value = standaardVan(el);
       });
-      kwhTouched = false;
+      kwhTouched = false; compostTouched = false;
       render();
       resetKnop.blur();
     });
@@ -650,8 +660,7 @@
         <div><dt>${T.modules}</dt><dd>${r.modules}${grensTxt}</dd></div>
         <div><dt>${T.co2}</dt><dd>${nl1.format(Math.max(0, r.co2Net) / 1000)}${T.tonJr}</dd></div>
       </dl>
-      <p class="roi-note">${[T.noteBasis, r.gasGroeiPct > 0 ? T.noteGas(pctTxt(r.gasGroeiPct)) : '',
-        eia ? T.noteEiaZin(pctTxt(r.eiaPct), pctTxt(r.vpbPct)) : '', eia ? T.noteSubsidie : T.noteSubsidieKan].filter(Boolean).join(' ')}${restNote}</p>
+      <p class="roi-note">${[T.noteBasis, eia ? T.noteEiaZin : '', eia ? T.noteSubsidie : T.noteSubsidieKan].filter(Boolean).join('<br>')}${restNote}</p>
       <a class="btn btn-primary btn-block" href="#contact">${T.cta}</a>
     `;
   }
