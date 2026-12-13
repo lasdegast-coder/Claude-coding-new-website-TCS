@@ -45,6 +45,9 @@
   // warmtevraag dekken, om efficiëntieredenen in de praktijk; met eigen 'overig' 55 %.
   const DEKKING_MAX_KAS = 0.7;
   const DEKKING_MAX_KAS_OVERIG = 0.55;
+  // Veehouder en terreinbeheerder (Nathan, 12 dec 2026): we leveren nooit een systeem dat de
+  // hele warmtevraag dekt. Bij meer dan één module hooguit 75 %.
+  const DEKKING_MAX_OVERIGE = 0.75;
   // Tuincentrum en kas: Thermal Compost voert hooguit de helft aan van het materiaal
   // dat de modules bij deze warmtevraag nodig hebben. Minder eigen materiaal betekent
   // dan minder modules, maar nooit minder dan één.
@@ -60,8 +63,11 @@
   // is de brandstof onbekend en tellen we alleen de koolstof in de compost.
   const CO2_GAS_KG_M3 = 1.78;
   const CO2_ELEK_KG_KWH = 0.337;
-  // Benutte warmte per module per jaar, afgerond op 100 kWh: 92.300 bij 8 stookmaanden, 138.400 bij 12.
-  const kwhVoor = (maanden) => Math.round(KWH_PER_FILL * maanden / MONTHS_PER_FILL / 100) * 100;
+  // Benutte warmte per module per jaar. Het rekenvoorbeeld van 11 november 2026 geeft 92.300 kWh
+  // bij 8 stookmaanden en 138.400 bij 12. Nathan, 12 dec 2026: we zetten niet zo hoog in en
+  // rekenen met 78 % daarvan: 72.000 kWh bij 8 stookmaanden, 108.000 bij 12 (afgerond op 100).
+  const WARMTE_MARGE = 0.78;
+  const kwhVoor = (maanden) => Math.round(KWH_PER_FILL * WARMTE_MARGE * maanden / MONTHS_PER_FILL / 100) * 100;
 
   // CO₂: koolstof die in de compost wordt vastgelegd in plaats van te vervluchtigen.
   // m³ × kg droge stof per m³ × C-gehalte × C niet verdampt × C→CO₂
@@ -96,7 +102,14 @@
       besparing: 'Jaarlijkse besparing', terugverdientijd: 'Terugverdientijd',
       investering: 'Totale investering', naJaar: (n) => `Resultaat na ${n} jaar`, systeem: 'Systeem', installatie: 'Installatie',
       modules: 'Aanbevolen modules', co2: 'Vermeden CO₂', tonJr: ' ton/jr',
-      note: 'Indicatie op basis van uw invoer en de getoonde aannames. Subsidie (SDE++/ISDE) is <strong>niet</strong> meegerekend en kan de terugverdientijd verder verkorten.',
+      eia: 'EIA-voordeel', nettoInv: 'Netto', metEia: 'met EIA', zonder: 'zonder', en: 'en', gasgroei: 'gasprijsstijging',
+      noteBasis: 'Indicatie op basis van uw invoer en de getoonde aannames.',
+      noteGas: (g) => `Gasprijsstijging boven inflatie: ${g}% per jaar.`,
+      noteEiaZin: (a, v) => `De Energie-investeringsaftrek (EIA) is meegerekend: ${a}% aftrek van de winst, tegen ${v}% vennootschapsbelasting. Of een investering in aanmerking komt, beoordeelt RVO.`,
+      noteSubsidie: 'Subsidie (SDE++/ISDE) is <strong>niet</strong> meegerekend.',
+      noteSubsidieKan: 'Subsidie (SDE++/ISDE) is <strong>niet</strong> meegerekend en kan de terugverdientijd verder verkorten.',
+      bEia: 'Belastingvoordeel EIA:', bNetto: 'Netto investering:', bEiaUit: 'niet meegerekend',
+      bEiaHoe: (a, v) => `${a}% aftrek tegen ${v}% vennootschapsbelasting`,
       cta: 'Plan een gesprek over uw berekening',
       reset: 'Herstel standaardwaarden',
       bSituatie: 'Situatie:', bVerwarmt: 'Verwarmt nu met:', bVerbruik: 'Verbruik:',
@@ -127,7 +140,14 @@
       besparing: 'Annual saving', terugverdientijd: 'Payback period',
       investering: 'Total investment', naJaar: (n) => `Result after ${n} years`, systeem: 'System', installatie: 'Installation',
       modules: 'Recommended modules', co2: 'Avoided CO₂', tonJr: ' tonnes/yr',
-      note: 'An indication based on your input and the assumptions shown. Subsidy (SDE++/ISDE) is <strong>not</strong> included and can shorten the payback period further.',
+      eia: 'EIA benefit', nettoInv: 'Net', metEia: 'with EIA', zonder: 'without', en: 'and', gasgroei: 'gas price rise',
+      noteBasis: 'An indication based on your input and the assumptions shown.',
+      noteGas: (g) => `Real gas price rise: ${g}% a year.`,
+      noteEiaZin: (a, v) => `The Dutch Energy Investment Allowance (EIA) is included: a ${a}% deduction from profit, at ${v}% corporation tax. Whether an investment qualifies is decided by RVO, the Netherlands Enterprise Agency.`,
+      noteSubsidie: 'Subsidy (SDE++/ISDE) is <strong>not</strong> included.',
+      noteSubsidieKan: 'Subsidy (SDE++/ISDE) is <strong>not</strong> included and can shorten the payback period further.',
+      bEia: 'EIA tax benefit:', bNetto: 'Net investment:', bEiaUit: 'not included',
+      bEiaHoe: (a, v) => `${a}% deduction at ${v}% corporation tax`,
       cta: 'Book a call about your calculation',
       reset: 'Restore default values',
       bSituatie: 'Situation:', bVerwarmt: 'Currently heating with:', bVerbruik: 'Consumption:',
@@ -180,8 +200,9 @@
   if (priceInput) priceInput.addEventListener('input', () => { priceTouched = true; });
 
   // Verwerkingskosten per soort reststroom: mest 35 per m³, groen- en snoeiafval
-  // meestal geen (blijft op het terrein), overig 10 cent per kg, ongeveer 45 per m³.
-  const PROC_PER_TYPE = { mest: 35, groen: 0, overig: 45 };
+  // meestal geen (blijft op het terrein), overig 28 per m³ (Nathan, 13 dec 2026: versoberd;
+  // eerder 10 cent per kg, ongeveer 45 per m³).
+  const PROC_PER_TYPE = { mest: 35, groen: 0, overig: 28 };
   const procInput = document.getElementById('roi-proc');
   let procTouched = false;
   if (procInput) procInput.addEventListener('input', () => { procTouched = true; });
@@ -205,6 +226,19 @@
   const volInput = document.getElementById('roi-volume');
   let volTouched = false;
   if (volInput) volInput.addEventListener('input', () => { volTouched = true; });
+
+  // Energie-investeringsaftrek (EIA): een deel van de investering is aftrekbaar van de
+  // winst. Het voordeel is die aftrek maal het belastingtarief; we gaan uit van een bv
+  // (vennootschapsbelasting). Standaard aan; de bezoeker zet het vinkje uit bij de aannames.
+  // Standaard het percentage voor 2027: 45,5 % aftrek (Belastingplan 2027; in 2026 was het 40 %),
+  // vanaf een investering van 2.500 euro (RVO). Nathan, 12 december 2026: geen deal wordt nog
+  // voor 2027 gesloten. Vpb: 19 % tot en met 200.000 euro belastbaar bedrag, 25,8 % daarboven
+  // (Belastingdienst; het Belastingplan 2027 wijzigt deze tarieven niet).
+  const EIA_MIN_INVESTERING = 2500;
+  const GASGROEI_MAX = 30;   // bovengrens voor het invoerveld gasprijsstijging (% per jaar)
+  const eiaEl = document.getElementById('a-eia-on');
+  const pct = (id) => Math.min(100, num(id));
+  const pctTxt = (n) => new Intl.NumberFormat(LOC, { maximumFractionDigits: 1 }).format(n);
 
   // ---- toon/verberg velden op basis van keuzes ----
   function sync() {
@@ -232,6 +266,8 @@
     document.querySelector('.roi-when-has').hidden = !hasFeed;
     // verwerkingskosten gelden voor élk segment met eigen reststroom (ook tuincentrum/kas)
     document.querySelector('.roi-when-proc').hidden = !hasFeed;
+    document.querySelectorAll('.roi-when-eia').forEach((el) => { el.hidden = !(eiaEl && eiaEl.checked); });
+    document.querySelectorAll('.roi-when-gasgroei').forEach((el) => { el.hidden = energy !== 'gas'; });
   }
 
   // ---- berekening ----
@@ -290,6 +326,7 @@
         if (n < vol) kasDekkingGrens = true;
         return n;
       }
+      if (vol > 1) return Math.max(1, Math.floor(DEKKING_MAX_OVERIGE * heatDemand / heat));
       return vol;
     };
     // Eigen reststroom als de bezoeker zelf niets invult. Veehouder en terreinbeheerder:
@@ -398,6 +435,36 @@
     const investering = modules * (modulePrice + installCost);
     const payback = jaarBesparing > 0 ? investering / jaarBesparing : null;
     const naLevensduur = jaarBesparing * lifetime - investering;
+    // EIA: het aantal modules volgt uit de berekening zonder belastingvoordeel, zodat het
+    // advies niet verandert met het vinkje. Het voordeel verlaagt daarna de investering.
+    const eiaAan = !!(eiaEl && eiaEl.checked) && investering >= EIA_MIN_INVESTERING;
+    const eiaPct = pct('a-eia'), vpbPct = pct('a-vpb');
+    const eiaVoordeel = eiaAan ? investering * eiaPct / 100 * vpbPct / 100 : 0;
+    const nettoInvestering = investering - eiaVoordeel;
+    const paybackNetto = jaarBesparing > 0 ? nettoInvestering / jaarBesparing : null;
+    const naLevensduurNetto = jaarBesparing * lifetime - nettoInvestering;
+    // Het veld is de stijging boven de inflatie. Standaard 6,2 %: 9,7 % per jaar voor consumenten
+    // over 2016-2026 (opgave Nathan) min 3,3 % inflatie per jaar (CBS, CPI 2016 = 100,32 en
+    // 2025 = 134,56): 1,097 / 1,033 = 1,062. Alle bedragen blijven zo in euro's van nu.
+    // Gasprijsstijging (Nathan, 12 dec 2026): alleen de regel vermeden aardgas groeit mee, de
+    // andere posten blijven gelijk. Jaar 1 rekent met de gasprijs die de bezoeker invult.
+    // Het aantal modules volgt, net als bij de EIA, uit de berekening zonder stijging.
+    const gasGroeiPct = energy === 'gas' ? Math.min(GASGROEI_MAX, num('a-gasgroei')) : 0;
+    const overigePosten = jaarBesparing - vermedenEnergie;
+    const opbrengstJaar = (t) => overigePosten + vermedenEnergie * Math.pow(1 + gasGroeiPct / 100, t - 1);
+    let totaalLevensduur = 0;
+    for (let t = 1; t <= Math.round(lifetime); t++) totaalLevensduur += opbrengstJaar(t);
+    // terugverdientijd: het moment waarop de opgetelde opbrengst de netto investering inhaalt
+    let tvt = paybackNetto;
+    if (gasGroeiPct > 0) {
+      tvt = null;
+      for (let t = 1, som = 0; t <= 100; t++) {
+        const o = opbrengstJaar(t);
+        if (o > 0 && som + o >= nettoInvestering) { tvt = (t - 1) + (nettoInvestering - som) / o; break; }
+        som += o;
+      }
+    }
+    const resultaat = totaalLevensduur - nettoInvestering;
 
     // CO₂ — koolstof die in de compost vastgelegd blijft i.p.v. te vervluchtigen,
     // berekend over het materiaal dat er werkelijk doorheen gaat
@@ -416,6 +483,8 @@
       s, type, hasFeed, energy, energyLabel, modules,
       vermedenEnergie, verwerkingLine, aanvoerLine, compostValue, ownElec, onderhoud,
       jaarBesparing, investering, payback, naLevensduur, lifetime, co2Net,
+      eiaAan: eiaAan && eiaVoordeel > 0, eiaPct, vpbPct, eiaVoordeel, nettoInvestering, paybackNetto, naLevensduurNetto,
+      gasGroeiPct, tvt, totaalLevensduur, resultaat,
       heatDemand, volume, grens, minDemand, heatPerModule, heatCovered, ownM3, aanvoerM3, co2Compost, co2Stoken,
       dekking, perModule: modulePrice + installCost, modulePrice, installCost,
       processedM3, eigenNodig, feedDekking: hasFeed && volume > 0 ? Math.min(1, ownM3 / volume) : 0,
@@ -457,7 +526,8 @@
     resetKnop.textContent = T.reset;
     resetKnop.addEventListener('click', () => {
       form.querySelectorAll('.roi-assumptions input').forEach((el) => {
-        el.value = standaardVan(el);
+        if (el.type === 'checkbox') el.checked = el.defaultChecked;
+        else el.value = standaardVan(el);
       });
       kwhTouched = false;
       render();
@@ -467,7 +537,7 @@
   const toonReset = () => {
     if (!resetKnop) return;
     const anders = [...form.querySelectorAll('.roi-assumptions input')]
-      .some((el) => el.value !== standaardVan(el));
+      .some((el) => (el.type === 'checkbox' ? el.checked !== el.defaultChecked : el.value !== standaardVan(el)));
     resetKnop.hidden = !anders;
   };
 
@@ -518,7 +588,9 @@
       warn = `<div class="roi-warn">${T.warnNeg}</div>`;
     }
 
-    const paybackTxt = r.payback ? nl1.format(r.payback) + T.jaar : T.nvt;
+    const eia = r.eiaAan;
+    const tvt = r.tvt;
+    const paybackTxt = tvt ? nl1.format(tvt) + T.jaar : T.nvt;
 
     // Bij meer dan één module de verdubbeling van de investering navolgbaar maken,
     // en laten zien welk deel van de warmtevraag er gedekt wordt.
@@ -529,10 +601,12 @@
       + `<span class="roi-sub">${T.installatie}: ${maal}${kort(r.installCost)}</span>`;
     // resultaat als kleine optelsom: totale opbrengst, min investering, netto
     const som = `<dd class="roi-sum">`
-      + `<span>${euro(r.jaarBesparing * r.lifetime)}</span>`
+      + `<span>${euro(r.totaalLevensduur)}</span>`
       + `<span class="roi-sum-min">${minus(r.investering)}</span>`
+      + (eia ? `<span class="roi-sum-min">${T.eia} ${plus(r.eiaVoordeel)}</span>` : '')
       + `<span class="roi-sum-line"></span>`
-      + `<span>${signed(r.naLevensduur)}</span></dd>`;
+      + `<span>${signed(r.resultaat)}</span></dd>`;
+    // met EIA staat het belastingvoordeel als regel in de optelsom van het resultaat
     // laat zien welke van de twee grenzen het aantal bepaalt
     const grensTxt = r.grens
       ? `<span class="roi-sub">${r.grens === 'mat' ? T.grensMat : T.grensPre + r.grens}</span>` : '';
@@ -576,7 +650,8 @@
         <div><dt>${T.modules}</dt><dd>${r.modules}${grensTxt}</dd></div>
         <div><dt>${T.co2}</dt><dd>${nl1.format(Math.max(0, r.co2Net) / 1000)}${T.tonJr}</dd></div>
       </dl>
-      <p class="roi-note">${T.note}${restNote}</p>
+      <p class="roi-note">${[T.noteBasis, r.gasGroeiPct > 0 ? T.noteGas(pctTxt(r.gasGroeiPct)) : '',
+        eia ? T.noteEiaZin(pctTxt(r.eiaPct), pctTxt(r.vpbPct)) : '', eia ? T.noteSubsidie : T.noteSubsidieKan].filter(Boolean).join(' ')}${restNote}</p>
       <a class="btn btn-primary btn-block" href="#contact">${T.cta}</a>
     `;
   }
@@ -622,7 +697,8 @@
   // Aannames die de bezoeker zelf heeft aangepast: dat vertelt waar hij twijfelt.
   const gewijzigdeAannames = () => {
     const uit = [];
-    document.querySelectorAll('.roi-assumptions input').forEach((el) => {
+    document.querySelectorAll('.roi-assumptions input[type="number"]').forEach((el) => {
+      if (el.closest('[hidden]')) return;
       if (el.value !== el.defaultValue) {
         const lab = el.closest('label');
         const naam = lab ? lab.childNodes[0].textContent.trim() : el.id;
@@ -737,7 +813,8 @@
       rijen.push([T.bProc, prijs('roi-proc') + T.bPerM3]);
     }
     rijen.push([], [ML.aannames]);
-    document.querySelectorAll('.roi-assumptions input').forEach((el) => {
+    document.querySelectorAll('.roi-assumptions input[type="number"]').forEach((el) => {
+      if (el.closest('[hidden]')) return;
       const lab = el.closest('label');
       const naam = lab ? lab.childNodes[0].textContent.trim() : el.id;
       const std = standaardVan(el);
@@ -745,7 +822,11 @@
     });
     rijen.push(
       [], [T.bUitkomst],
-      [T.bTerugverdien, r.payback ? nl1.format(r.payback) + T.jaar : T.bGeen],
+      [T.bTerugverdien, r.payback
+        ? (r.tvt && (r.eiaAan || r.gasGroeiPct > 0)
+          ? `${nl1.format(r.tvt)}${T.jaar} (${T.zonder} ${[r.eiaAan ? 'EIA' : '', r.gasGroeiPct > 0 ? T.gasgroei : ''].filter(Boolean).join(' ' + T.en + ' ')} ${nl1.format(r.payback)}${T.jaar})`
+          : nl1.format(r.payback) + T.jaar)
+        : T.bGeen],
       [T.bModules, String(r.modules)],
     );
     if (grensTekst) rijen.push([ML.grens, grensTekst]);
@@ -765,7 +846,9 @@
       [T.bBesparing, euro(r.jaarBesparing)],
       [],
       [ML.inv, `${euro(r.investering)} (${T.systeem.toLowerCase()} ${maal}${euro(r.modulePrice)}, ${T.installatie.toLowerCase()} ${maal}${euro(r.installCost)})`],
-      [ML.resultaat(r.lifetime), `${euro(r.jaarBesparing * r.lifetime)} ${ML.totaal}, ${minus(r.investering)}, ${ML.netto} ${signed(r.naLevensduur)}`],
+      [T.bEia, r.eiaAan ? `${euro(r.eiaVoordeel)} (${T.bEiaHoe(pctTxt(r.eiaPct), pctTxt(r.vpbPct))})` : T.bEiaUit],
+      ...(r.eiaAan ? [[T.bNetto, euro(r.nettoInvestering)]] : []),
+      [ML.resultaat(r.lifetime), `${euro(r.totaalLevensduur)} ${ML.totaal}, ${minus(r.nettoInvestering)}, ${ML.netto} ${signed(r.resultaat)}`],
       [ML.co2, `${ton(r.co2Net)}${T.bTonJaar} (${ML.co2Stoken} ${ton(r.co2Stoken)}, ${ML.co2Compost} ${ton(r.co2Compost)})`],
     );
     // Labels uitlijnen op de langste, zodat de mail in beide talen netjes oogt.
@@ -774,7 +857,7 @@
 
     const kort = r.payback
       ? r.modules + (r.modules === 1 ? T.kort1 : T.kortN) + ', ' + euro(r.jaarBesparing)
-        + T.kortPer + nl1.format(r.payback) + T.jaar
+        + T.kortPer + nl1.format(r.tvt || r.payback) + T.jaar
       : null;
 
     // velden en uitkomst gaan als losse gegevens mee, zodat het Apps Script er
@@ -805,6 +888,13 @@
       'Vermeden CO2 (ton/jaar)': Number((Math.max(0, r.co2Net) / 1000).toFixed(1)),
       'Vermeden CO2 door minder stoken (ton/jaar)': Number((Math.max(0, r.co2Stoken) / 1000).toFixed(1)),
       'CO2 vastgelegd in compost (ton/jaar)': Number((Math.max(0, r.co2Compost) / 1000).toFixed(1)),
+      // EIA: nieuwe kolommen achteraan; de kolommen hierboven houden hun betekenis (zonder EIA)
+      'EIA meegerekend': r.eiaAan ? 'ja' : 'nee',
+      'Belastingvoordeel EIA (€)': Math.round(r.eiaVoordeel),
+      'Netto investering (€)': Math.round(r.nettoInvestering),
+      'Gasprijsstijging (% per jaar)': r.gasGroeiPct,
+      'Terugverdientijd getoond (jaar)': r.tvt ? Number(r.tvt.toFixed(1)) : '',
+      'Netto resultaat getoond (€)': Math.round(r.resultaat),
     };
 
     return { kort, tekst: regels.join('\n'), velden: verzamelVelden(), uitkomst, taal: LANG };
