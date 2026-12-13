@@ -40,7 +40,11 @@
   // 60 m³ in plaats van 14,6 t. De verlaging schaalt mee met het aandeel eigen
   // 'overig' in de vulling; aangevoerd materiaal rekent met de normale warmte.
   const T_DS_BOERINN = 9.7 * FILL_M3 / 55;
-  const VERLAGING_OVERIG = 1 - T_DS_BOERINN / T_DS_FILL;   // ongeveer 0,27
+  // Nathan, 13 dec 2026: de vulling van De Boerinn en de Santini-vulling van HIC (veel tuinaarde,
+  // weinig plantresten, 56 % as) zijn niet typisch. Eigen restmateriaal van tuinders is in de
+  // praktijk vooral groen: snippers van takken en plantresten. 'Overig' rekent daarom met
+  // dezelfde warmte als het rekenvoorbeeld; de verlaging van ongeveer 0,27 vervalt.
+  const VERLAGING_OVERIG = 0;   // was 1 - T_DS_BOERINN / T_DS_FILL
   // Tuincentrum en kas: bij advies van meer dan één module hooguit 70 % van de
   // warmtevraag dekken, om efficiëntieredenen in de praktijk; met eigen 'overig' 55 %.
   const DEKKING_MAX_KAS = 0.7;
@@ -172,7 +176,30 @@
   const minus = (n) => '– ' + euro(Math.abs(n));
   const signed = (n) => (n >= 0 ? '+ ' : '– ') + euro(Math.abs(n));
 
-  const num = (id) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  // Velden met data-duizendtal (het gasverbruik) tonen hele getallen met een scheidingsteken voor de
+  // duizendtallen (70.000, in het Engels 70,000). Bij het lezen tellen alleen de cijfers.
+  const isDuizendtal = (el) => el && el.hasAttribute('data-duizendtal');
+  const cijfers = (t) => String(t).replace(/[^0-9]/g, '');
+  const metPunten = (t) => { const c = cijfers(t).replace(/^0+(?=\d)/, ''); return c ? nl0.format(Number(c)) : ''; };
+  const num = (id) => {
+    const el = document.getElementById(id);
+    const v = isDuizendtal(el) ? parseFloat(cijfers(el.value)) : parseFloat(el.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  };
+  // Tijdens het typen: het getal opnieuw opmaken en de cursor achter hetzelfde cijfer houden.
+  form.querySelectorAll('input[data-duizendtal]').forEach((el) => {
+    el.value = metPunten(el.value); el.defaultValue = el.value;
+    el.addEventListener('input', () => {
+      const pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+      const voor = cijfers(el.value.slice(0, pos)).length;
+      const nieuw = metPunten(el.value);
+      if (nieuw === el.value) return;
+      el.value = nieuw;
+      let p = 0, n = 0;
+      while (p < nieuw.length && n < voor) { if (/[0-9]/.test(nieuw[p])) n++; p++; }
+      try { el.setSelectionRange(p, p); } catch (e) { /* niet elk veld kent een cursor */ }
+    });
+  });
   const seg = () => (form.querySelector('input[name="seg"]:checked') || {}).value || 'kas';
 
   // Benutte warmte per module volgt het aantal stookmaanden, tenzij de bezoeker het zelf aanpast.
@@ -196,7 +223,8 @@
   if (gasInput) gasInput.addEventListener('input', () => { gasTouched = true; });
 
   // Gasprijs per segment: tuincentra en kassen hebben een lager tarief.
-  const GAS_PRICE_PER_SEG = { vee: 1.65, terrein: 1.75, kas: 1.35 };
+  // Tuincentrum en kas: 0,65 per m³ sinds 13 dec 2026 (Nathan; was 1,35).
+  const GAS_PRICE_PER_SEG = { vee: 1.65, terrein: 1.75, kas: 0.65 };
   const priceInput = document.getElementById('roi-gas-price');
   let priceTouched = false;
   if (priceInput) priceInput.addEventListener('input', () => { priceTouched = true; });
@@ -261,9 +289,10 @@
     if (uit) uit.textContent = String(stookmaanden());
     const zomer = document.querySelector('.roi-when-summer');
     if (zomer) zomer.hidden = stookmaanden() >= 12;
-    if (gasInput && !gasTouched) vulIn(gasInput, GAS_PER_SEG[seg()] || 20000);
+    if (gasInput && !gasTouched) vulIn(gasInput, metPunten(GAS_PER_SEG[seg()] || 20000));
     if (priceInput && !priceTouched) vulIn(priceInput, (GAS_PRICE_PER_SEG[seg()] || 1.65).toFixed(2));
     if (compostInput && !compostTouched) vulIn(compostInput, COMPOST_PER_SEG[seg()] ?? 17.5);
+    else if (compostInput) compostInput.defaultValue = String(COMPOST_PER_SEG[seg()] ?? 17.5);   // Herstel standaardwaarden kent de waarde van deze situatie
     if (typeInput && !typeTouched) {
       const t = TYPE_PER_SEG[seg()] || 'geen';
       [...typeInput.options].forEach((o) => { o.selected = o.defaultSelected = (o.value === t); });
@@ -525,7 +554,7 @@
   let kwhStandaard = '';
   const standaardVan = (el) => {
     if (el.id === 'a-kwh') return kwhStandaard;
-    if (el.id === 'roi-gas-m3') return String(GAS_PER_SEG[seg()] || el.defaultValue);
+    if (el.id === 'roi-gas-m3') return GAS_PER_SEG[seg()] ? metPunten(GAS_PER_SEG[seg()]) : el.defaultValue;
     return el.defaultValue;
   };
 
@@ -664,6 +693,40 @@
       <a class="btn btn-primary btn-block" href="#contact">${T.cta}</a>
     `;
   }
+
+  /* -----------------------------------------------------------------
+     Wisselen van situatie (Nathan, 13 dec 2026): elke situatie onthoudt wat de
+     bezoeker er zelf heeft ingevuld. Een situatie die nog niet gebruikt is,
+     opent met haar eigen standaardwaarden.
+     ----------------------------------------------------------------- */
+  const veldenVanSituatie = () => [...form.querySelectorAll('input, select')].filter((el) => el.name !== 'seg' && el.id);
+  const leesVeld = (el) => (el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value);
+  const zetVeld = (el, v) => { if (el.type === 'checkbox' || el.type === 'radio') el.checked = v; else el.value = v; };
+  const beginwaarden = {};
+  veldenVanSituatie().forEach((el) => { beginwaarden[el.id] = leesVeld(el); });
+  const leesVlaggen = () => ({ kwhTouched, summerTouched, gasTouched, priceTouched, compostTouched, procTouched, typeTouched, volTouched });
+  const zetVlaggen = (v) => {
+    kwhTouched = !!v.kwhTouched; summerTouched = !!v.summerTouched; gasTouched = !!v.gasTouched; priceTouched = !!v.priceTouched;
+    compostTouched = !!v.compostTouched; procTouched = !!v.procTouched; typeTouched = !!v.typeTouched; volTouched = !!v.volTouched;
+  };
+  const perSituatie = {};
+  let huidigeSituatie = seg();
+  const wisselSituatie = () => {
+    const nieuw = seg();
+    if (nieuw === huidigeSituatie) return;
+    const waarden = {};
+    veldenVanSituatie().forEach((el) => { waarden[el.id] = leesVeld(el); });
+    perSituatie[huidigeSituatie] = { waarden, vlaggen: leesVlaggen() };
+    const bewaard = perSituatie[nieuw];
+    veldenVanSituatie().forEach((el) => {
+      const bron = bewaard ? bewaard.waarden : beginwaarden;
+      if (el.id in bron) zetVeld(el, bron[el.id]);
+    });
+    zetVlaggen(bewaard ? bewaard.vlaggen : {});
+    huidigeSituatie = nieuw;
+  };
+  // op het keuzerondje zelf, zodat dit vóór de herberekening van het formulier gebeurt
+  form.querySelectorAll('input[name="seg"]').forEach((el) => ['input', 'change'].forEach((ev) => el.addEventListener(ev, wisselSituatie)));
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);
