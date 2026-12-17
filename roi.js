@@ -843,7 +843,7 @@
     if (!isAangeraakt()) return null;
     const r = calc();
     const energie = keuzeTekst('roi-energy');
-    const nl2 = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const nl2 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const prijs = (id) => '€ ' + nl2.format(num(id));
     const verbruik = r.energy === 'gas'
       ? nl0.format(num('roi-gas-m3')) + T.bGasJaar + prijs('roi-gas-price') + T.bPerM3
@@ -894,11 +894,7 @@
     });
     rijen.push(
       [], [T.bUitkomst],
-      [T.bTerugverdien, r.payback
-        ? (r.tvt && (r.eiaAan || r.gasGroeiPct > 0)
-          ? `${nl1.format(r.tvt)}${T.jaar} (${T.zonder} ${[r.eiaAan ? 'EIA' : '', r.gasGroeiPct > 0 ? T.gasgroei : ''].filter(Boolean).join(' ' + T.en + ' ')} ${nl1.format(r.payback)}${T.jaar})`
-          : nl1.format(r.payback) + T.jaar)
-        : T.bGeen],
+      [T.bTerugverdien, r.payback ? nl1.format(r.tvt || r.payback) + T.jaar : T.bGeen],
       [T.bModules, String(r.modules)],
     );
     if (grensTekst) rijen.push([ML.grens, grensTekst]);
