@@ -476,6 +476,27 @@
       wrap.replaceChildren(frame);
     });
   });
+
+  /* ---------- Video in de opening: de foto opent de speler in een venster ---------- */
+  const videoDlg = document.getElementById("video-dialog");
+  if (videoDlg && videoDlg.showModal) {
+    const film = videoDlg.querySelector("video");
+    document.querySelectorAll("[data-video-open]").forEach((knop) => {
+      knop.addEventListener("click", () => {
+        // het startbeeld pas ophalen bij de eerste klik, niet bij het laden van de pagina
+        if (!film.poster && film.dataset.poster) film.poster = film.dataset.poster;
+        videoDlg.showModal();
+        lockScroll(true);
+        const p = film.play();
+        if (p && p.catch) p.catch(() => {}); // start niet vanzelf: de bezoeker drukt zelf op afspelen
+      });
+    });
+    videoDlg.querySelector(".video-dialog-close").addEventListener("click", () => videoDlg.close());
+    // klik naast de speler sluit het venster
+    videoDlg.addEventListener("click", (e) => { if (e.target === videoDlg) videoDlg.close(); });
+    // bij sluiten pauzeren, zodat het geluid stopt
+    videoDlg.addEventListener("close", () => { film.pause(); lockScroll(false); });
+  }
 })();
 
 /* Homepage: schaal van de blokken onder de hero afstemmen op de schermhoogte (zie styles.css, --fit) */
