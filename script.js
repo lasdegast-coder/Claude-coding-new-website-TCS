@@ -513,3 +513,21 @@
   setFit();
   window.addEventListener('resize', setFit);
 })();
+
+/* ---------- 3D-blok "Hoe werkt het": pas laden als de bezoeker in de buurt komt ---------- */
+(function () {
+  var blok = document.querySelector('[data-systeem-3d]');
+  if (!blok) return;
+  var hier = (document.currentScript && document.currentScript.src) || document.baseURI;
+  var gestart = false;
+  function laad() {
+    if (gestart) return; gestart = true;
+    var s = document.createElement('script');
+    s.type = 'module'; s.src = new URL('systeem-3d/systeem-3d.js?v=1', hier).href;
+    s.onerror = function () { blok.classList.add('s3d--geen-3d'); };
+    document.head.appendChild(s);
+  }
+  if (!('IntersectionObserver' in window)) { laad(); return; }
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); laad(); } }, { rootMargin: '700px 0px' });
+  io.observe(blok);
+})();
