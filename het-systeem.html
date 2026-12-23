@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=110" />
+  <link rel="stylesheet" href="styles.css?v=111" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -125,12 +125,15 @@
 
         <div class="warmte-kop">
           <p class="eyebrow reveal" data-reveal>Warmte</p>
-          <h1 class="warmte-titel reveal" data-reveal>Stoken voor 4 cent per kuub.</h1>
+          <h1 class="warmte-titel reveal" data-reveal>Warmte van microben.<br />Altijd beschikbaar.</h1>
           <p class="warmte-sub reveal" data-reveal>U betaalt voor het systeem, niet voor de warmte.</p>
         </div>
 
         <figure class="kosten reveal" data-reveal>
-          <figcaption class="kosten-kop">Stookkosten per kuub aardgas</figcaption>
+          <figcaption class="kosten-hoofd">
+            <span class="kosten-titel">Stoken voor 4 cent per kuub</span>
+            <span class="kosten-uitleg">Voor dezelfde warmte als uit &eacute;&eacute;n kuub aardgas gebruikt het systeem 4 cent aan stroom.</span>
+          </figcaption>
           <ul class="kosten-rijen">
             <li class="kosten-rij">
               <span class="kosten-naam">Aardgas, veehouder</span>
@@ -246,6 +249,7 @@
 
           <dl class="levert-cijfers reveal" data-reveal>
             <div class="levert-cijfer"><dt>Vermogen</dt><dd>40<small>kW</small></dd></div>
+            <div class="levert-cijfer"><dt>Aanvoer</dt><dd>55<small>&deg;C</small></dd></div>
             <div class="levert-cijfer"><dt>Stroom</dt><dd>1<small>kW</small></dd></div>
           </dl>
 
@@ -287,11 +291,11 @@
           <ul class="terrein-lijst reveal" data-reveal>
             <li>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div><strong>Een vlakke, verharde plek</strong><span>12,5 bij 2,5 meter</span></div>
+              <div><strong>Een vlakke, verharde plek</strong><span>12,5 x 2,5 meter</span></div>
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div><strong>Stroom</strong><span>een eigen groep van 16 A</span></div>
+              <div><strong>Stroom</strong><span>een kleine groep van 16A</span></div>
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -299,12 +303,12 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div><strong>Uw verwarming</strong><span>een aansluiting op uw bestaande installatie</span></div>
+              <div><strong>Uw verwarming</strong><span>2x 1&quot; draadkoppelingen voor uw warmteleiding</span></div>
             </li>
           </ul>
 
           <dl class="energy-facts terrein-feiten reveal" data-reveal>
-            <div class="energy-fact"><dt>Niet nodig</dt><dd>Gas, een zware netaansluiting of vaste bouw</dd></div>
+            <div class="energy-fact"><dt>Niet nodig</dt><dd><ul class="terrein-niet"><li>Gas</li><li>Een zware netaansluiting</li><li>Vaste bouw</li></ul></dd></div>
             <div class="energy-fact"><dt>Uw werk</dt><dd>Een halve dag, 2 tot 6 keer per jaar</dd></div>
           </dl>
         </div>
@@ -327,7 +331,7 @@
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Standaard</h3>
-            <p class="uitv-tekst">De witte container zoals hij wordt geleverd.</p>
+            <p class="uitv-tekst">De witte container zoals hij zonder opties wordt geleverd.</p>
           </li>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="assets/photos/uitvoering-coating-groot.jpg" aria-label="Vergroot foto: de uitvoering met coating">
