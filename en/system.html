@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=111" />
+  <link rel="stylesheet" href="../styles.css?v=112" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -115,194 +115,261 @@
   </header>
 
   <main id="main">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span>/</span>The system
-      </nav>
-    </div>
 
-    <!-- IN DE CONTAINER -->
-    <section class="section" id="techniek">
+    <!-- ================= 1. FRAME: goedkoop stoken ================= -->
+    <section class="warmte" id="warmte">
       <div class="container">
-        <div class="section-head reveal" data-reveal>
-          <p class="eyebrow">Inside the container</p>
-          <h1 class="section-title">All the technology on board</h1>
-          <p class="section-lead">Composting chamber, heat exchange, aeration and control are integrated into one robust high-cube container, ready to use, with no permanent construction on your site.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span>The system
+        </nav>
+
+        <div class="warmte-kop">
+          <p class="eyebrow reveal" data-reveal>Heat</p>
+          <h1 class="warmte-titel reveal" data-reveal>Microbial heat.<br />Always available.</h1>
+          <p class="warmte-sub reveal" data-reveal>Stop paying for heat.</p>
         </div>
 
-        <div class="tech-layout">
-          <div class="tech-col tech-col--left">
-          <button class="component reveal" data-reveal type="button" data-modal="tech-composteerruimte" aria-haspopup="dialog">
-            <div class="component-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M4 8l8-4 8 4-8 4-8-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8v8l8 4 8-4V8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-            <h3>Composting chamber</h3>
-            <p>The space where your residual streams compost under controlled conditions.</p>
-            <span class="component-more">Why this works<svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </button>
-          <button class="component reveal" data-reveal type="button" data-modal="tech-warmtewisselaar" aria-haspopup="dialog">
-            <div class="component-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M7 3v6M12 3v6M17 3v6M5 9h14v4a7 7 0 01-14 0V9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Heat exchanger</h3>
-            <p>Extracts the heat released and delivers it continuously to your building or installation.</p>
-            <span class="component-more">Why this works<svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </button>
+        <figure class="kosten reveal" data-reveal>
+          <figcaption class="kosten-hoofd">
+            <span class="kosten-titel">Heat for half a cent per kWh</span>
+            <span class="kosten-uitleg">For each kWh of heat, the system uses half a cent&rsquo;s worth of electricity.</span>
+          </figcaption>
+          <ul class="kosten-rijen">
+            <li class="kosten-rij">
+              <span class="kosten-naam">Gas, livestock farm</span>
+              <span class="kosten-spoor" aria-hidden="true"><span class="kosten-balk" style="--w:100%"></span></span>
+              <span class="kosten-bedrag">20.6 cents</span>
+            </li>
+            <li class="kosten-rij">
+              <span class="kosten-naam">Gas, greenhouse</span>
+              <span class="kosten-spoor" aria-hidden="true"><span class="kosten-balk" style="--w:39.4%"></span></span>
+              <span class="kosten-bedrag">8.1 cents</span>
+            </li>
+            <li class="kosten-rij">
+              <span class="kosten-naam">Heat pump</span>
+              <span class="kosten-spoor" aria-hidden="true"><span class="kosten-balk" style="--w:24.2%"></span><span class="kosten-balk kosten-balk--rek" style="--w:7.9%"></span></span>
+              <span class="kosten-bedrag">5.0 to 6.7 cents</span>
+            </li>
+            <li class="kosten-rij kosten-rij--tcs">
+              <span class="kosten-naam">This heat</span>
+              <span class="kosten-spoor" aria-hidden="true"><span class="kosten-balk" style="--w:2.4%"></span></span>
+              <span class="kosten-bedrag">0.5 cents</span>
+            </li>
+          </ul>
+          <p class="kosten-noot">In euro cents per kWh of heat.</p>
+        </figure>
+
+        <ul class="warmte-blokken reveal" data-reveal>
+          <li class="warmte-blok">
+            <h2>Available every hour of the day</h2>
+            <p>The compost produces heat all the time, whether you use it or not.</p>
+          </li>
+          <li class="warmte-blok">
+            <h2>More usage, same cost</h2>
+            <p>With gas, a heat pump or a pellet stove you pay for every hour of heating. Here the meter is not running.</p>
+          </li>
+          <li class="warmte-blok">
+            <h2>Independent of the gas price</h2>
+            <p>The heat comes from your own residual streams. The gas price no longer matters.</p>
+          </li>
+          <li class="warmte-blok">
+            <h2>From biology, without combustion</h2>
+            <p>Micro-organisms break down your residual streams and produce heat as they do. Nothing is burned.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 2. HOE WERKT HET ================= -->
+    <section class="section werking" id="hoe-werkt-het">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">How we get the most out of&nbsp;compost.</h2>
+          <p class="section-lead">A heap of manure or grass cuttings heats up by itself. One module delivers hot water around the clock from your own residual streams.</p>
+        </div>
+
+        <div class="s3d reveal" data-reveal data-systeem-3d data-punt="isolatie">
+          <div class="s3d-vast">
+            <div class="s3d-stage">
+              <img class="s3d-poster" src="../systeem-3d/poster.webp" alt="The closed, insulated container of the system, with the plant room at one end" loading="lazy" width="1590" height="894" />
+              <canvas class="s3d-canvas" aria-hidden="true"></canvas>
+              <div class="s3d-labels" aria-hidden="true"></div>
+
+              <div class="s3d-weergave" role="group" aria-label="View of the system">
+                <button type="button" data-weergave="dicht" aria-pressed="true">Closed</button>
+                <button type="button" data-weergave="open" aria-pressed="false">Open</button>
+                <button type="button" data-weergave="uit" aria-pressed="false">Exploded</button>
+              </div>
+              <p class="s3d-hint" aria-hidden="true">Drag to rotate</p>
+
+              <label class="s3d-schuif">
+                <span class="s3d-schuif-naam">Aeration</span>
+                <input type="range" min="0" max="100" step="1" value="45" />
+                <span class="s3d-schuif-eind" aria-hidden="true"><span>low</span><span>high</span></span>
+              </label>
+            </div>
           </div>
-          <figure class="system-photo system-photo--main tech-photo reveal" data-reveal>
-            <img src="../assets/photos/systeem-techniek.jpg" alt="The machine section of the container, with the heat exchanger and pipework" loading="lazy" width="864" height="1080" />
-            <figcaption>The technology inside the container</figcaption>
-          </figure>
-          <div class="tech-col tech-col--right">
-          <button class="component reveal" data-reveal type="button" data-modal="tech-beluchting" aria-haspopup="dialog">
-            <div class="component-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 12a3 3 0 100-6H4M12 12a3 3 0 110 6H4M12 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Aeration</h3>
-            <p>Keeps the process at the right oxygen and moisture balance for high compost quality.</p>
-            <span class="component-more">Why this works<svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </button>
-          <button class="component reveal" data-reveal type="button" data-modal="tech-regeling" aria-haspopup="dialog">
-            <div class="component-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 8a4 4 0 100 8 4 4 0 000-8Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-            <h3>Control system</h3>
-            <p>Monitors temperature and process automatically, so the system keeps running steadily.</p>
-            <span class="component-more">Why this works<svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </button>
-          </div>
+
+          <ul class="s3d-punten" aria-label="Five points on which the system works better">
+            <li class="s3d-punt s3d-punt--aan">
+              <button type="button" class="s3d-punt-kop" data-punt-knop="isolatie" aria-pressed="true"><span class="s3d-punt-naam">Insulation</span><span class="s3d-punt-titel">Nothing escapes</span></button>
+              <p class="s3d-punt-tekst">In an open heap the heat is lost to the open air. The container is closed and insulated. What is produced stays inside.</p>
+            </li>
+            <li class="s3d-punt">
+              <button type="button" class="s3d-punt-kop" data-punt-knop="lucht" aria-pressed="false"><span class="s3d-punt-naam">Air</span><span class="s3d-punt-titel">Air in every cubic metre</span></button>
+              <p class="s3d-punt-tekst">An open heap has to be turned to get air into it. The system aerates continuously, at the optimum rate. As a result, decomposition is many times more intensive.</p>
+            </li>
+            <li class="s3d-punt">
+              <button type="button" class="s3d-punt-kop" data-punt-knop="damp" aria-pressed="false"><span class="s3d-punt-naam">Vapour</span><span class="s3d-punt-titel">Heat from the vapour</span></button>
+              <p class="s3d-punt-tekst">A compost heap steams. Most of the heat is in that vapour. Here the vapour condenses on the heat exchanger, which releases the latent heat as well as the sensible heat.</p>
+            </li>
+            <li class="s3d-punt">
+              <button type="button" class="s3d-punt-kop" data-punt-knop="vocht" aria-pressed="false"><span class="s3d-punt-naam">Moisture</span><span class="s3d-punt-titel">Moisture is circulated</span></button>
+              <p class="s3d-punt-tekst">In an open heap the top dries out and the bottom becomes too wet. The system circulates its own condensate and so needs nothing added.</p>
+            </li>
+            <li class="s3d-punt">
+              <button type="button" class="s3d-punt-kop" data-punt-knop="regeling" aria-pressed="false"><span class="s3d-punt-naam">Control</span><span class="s3d-punt-titel">Continuously adjusted</span></button>
+              <p class="s3d-punt-tekst">Sensors measure temperature, moisture and oxygen throughout the volume. The control system adjusts continuously, so the process stays at its optimum.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- HET SYSTEEM UIT ELKAAR (3D exploded view) -->
-    <section class="section" id="onderdelen">
-      <div class="container">
-        <div class="section-head reveal" data-reveal>
-          <p class="eyebrow">The components</p>
-          <h2 class="section-title">Look inside the system</h2>
-          <p class="section-lead">A 3D view of the container. Scroll to open it and look inside.</p>
-        </div>
-      </div>
-      <div class="scene3d-track" id="scene3d-track">
-        <div class="scene3d-sticky">
-          <canvas id="scene3d-canvas"></canvas>
-          <div class="scene3d-labels" id="scene3d-labels"></div>
-          <div class="scene3d-progress"><i></i></div>
-          <div class="scene3d-hint" id="scene3d-hint">
-            <span class="hint-scroll">
-              Scroll to open the container
-              <svg class="hint-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="hint-drag">Drag to rotate</span>
+    <!-- ================= 3. WAT HET U LEVERT ================= -->
+    <section class="section section--alt levert" id="levert">
+      <div class="container levert-inner">
+        <div class="levert-copy">
+          <div class="section-head section-head--left reveal" data-reveal>
+            <p class="eyebrow">What it delivers</p>
+            <h2 class="section-title">What one module delivers</h2>
+            <p class="section-lead">Hot water for your building or greenhouse around the clock, at night and in winter too.</p>
           </div>
-          <noscript><p class="scene3d-fallback">Turn on JavaScript to see the 3D view.</p></noscript>
+
+          <dl class="levert-cijfers reveal" data-reveal>
+            <div class="levert-cijfer"><dt>Heat output</dt><dd>40<small>kW</small></dd></div>
+            <div class="levert-cijfer"><dt>Flow temperature</dt><dd>55<small>&deg;C</small></dd></div>
+            <div class="levert-cijfer"><dt>Electricity</dt><dd>1<small>kW</small></dd></div>
+          </dl>
+
+          <div class="hero-actions reveal" data-reveal>
+            <a href="index.html#calculator" class="btn btn-primary">Calculate your saving</a>
+          </div>
+        </div>
+
+        <div class="levert-media reveal" data-reveal>
+          <div class="levert-foto"><img src="../assets/photos/video-poster.jpg" alt="The container at the HortiScience Innovation Center" loading="lazy" width="1600" height="900" /></div>
+          <p class="levert-bijschrift">The installation at the HortiScience Innovation Center</p>
         </div>
       </div>
     </section>
 
-    <!-- WAAROM HET WERKT -->
-    <section class="section section--alt">
+    <!-- ================= 4. OP UW TERREIN ================= -->
+    <section class="section terrein" id="terrein">
+      <div class="container terrein-inner">
+        <figure class="system-photo system-photo--main terrein-foto reveal" data-reveal>
+          <img src="../assets/photos/modulair-verplaatsbaar.jpg" alt="The module being lifted off the lorry by crane" loading="lazy" width="1500" height="1000" />
+          <figcaption>The module arrives by crane and is connected within hours.</figcaption>
+        </figure>
+
+        <div class="terrein-copy">
+          <div class="section-head section-head--left reveal" data-reveal>
+            <p class="eyebrow">On your site</p>
+            <h2 class="section-title">What is needed on your site</h2>
+            <p class="section-lead">The module arrives ready to use. Four things are needed on your site.</p>
+          </div>
+
+          <ul class="terrein-lijst reveal" data-reveal>
+            <li>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>A level, paved area</strong><span>12.5 x 2.5 metres</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Electricity</strong><span>a single 16A circuit</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Water</strong><span>a connection and a drain for condensate</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Your heating</strong><span>2x 1&quot; threaded couplings for your heating pipe</span></div>
+            </li>
+          </ul>
+
+          <dl class="energy-facts terrein-feiten reveal" data-reveal>
+            <div class="energy-fact"><dt>Not needed</dt><dd><ul class="terrein-niet"><li>Gas</li><li>A heavy grid connection</li><li>Permanent construction</li></ul></dd></div>
+            <div class="energy-fact"><dt>Your work</dt><dd>Half a day, 2 to 6 times a year</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. DE BUITENKANT NAAR KEUZE ================= -->
+    <section class="section section--alt uitv" id="uitvoering">
       <div class="container">
         <div class="section-head reveal" data-reveal>
-          <h2 class="section-title">Why it works</h2>
+          <p class="eyebrow">Finish</p>
+          <h2 class="section-title">Your choice of exterior</h2>
+          <p class="section-lead">The module works the same in every finish. Its appearance can be matched to the surroundings or to your company.</p>
         </div>
 
-        <div class="benefit-grid">
-          <article class="benefit reveal" data-reveal>
-            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M6 3v6M6 15v6M12 3v3M12 12v9M18 3v9M18 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="12" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="15" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></div>
-            <h3>Control</h3>
-            <p>In this closed system we can control every parameter. All the conditions the microbes need are monitored continuously at every point in the volume and corrected where necessary. That creates a breakdown process many times more intensive.</p>
-          </article>
-          <article class="benefit reveal" data-reveal>
-            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6l7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>No losses to the surroundings</h3>
-            <p>Because the system is insulated and closed, no heat leaks away to the surroundings. All the energy goes into the breakdown process and can then be captured. The process is also independent of rain, drought, cold and other weather. No liquid leaches out, and because the oxygen is controlled no ammonia gases are released either.</p>
-          </article>
-          <article class="benefit reveal" data-reveal>
-            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M20 12a8 8 0 1 1-3.2-6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 2.6V6.4h-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 4.5l15 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-            <h3>No turning needed</h3>
-            <p>Because the installation distributes and regulates moisture and oxygen itself, the heap does not have to be turned. That saves work. Between filling and emptying it needs no attention. Turning also breaks up the hyphal networks, which yields compost poor in fungi.</p>
-          </article>
-        </div>
+        <ul class="uitv-rij reveal" data-reveal>
+          <li class="uitv-optie">
+            <button class="gallery-item uitv-foto" type="button" data-full="../assets/photos/uitvoering-standaard-groot.jpg" aria-label="Enlarge photo: the standard finish">
+              <img src="../assets/photos/uitvoering-standaard.jpg" alt="The white module, seen from the plant-cabinet end" loading="lazy" width="880" height="660" />
+              <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            </button>
+            <h3 class="uitv-naam">Standard</h3>
+            <p class="uitv-tekst">The white container as delivered without options.</p>
+          </li>
+          <li class="uitv-optie">
+            <button class="gallery-item uitv-foto" type="button" data-full="../assets/photos/uitvoering-coating-groot.jpg" aria-label="Enlarge photo: the coated finish">
+              <img src="../assets/photos/uitvoering-coating.jpg" alt="The module in matt dark green, with a white plant cabinet" loading="lazy" width="880" height="660" />
+              <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            </button>
+            <h3 class="uitv-naam">Coating</h3>
+            <p class="uitv-tekst">In dark green or in your company colour, with or without the TCS logo or your own.</p>
+          </li>
+          <li class="uitv-optie">
+            <button class="gallery-item uitv-foto" type="button" data-full="../assets/photos/uitvoering-bekleding-groot.jpg" aria-label="Enlarge photo: the clad finish">
+              <img src="../assets/photos/uitvoering-bekleding.jpg" alt="A module with wooden matting along the side wall" loading="lazy" width="880" height="660" />
+              <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            </button>
+            <h3 class="uitv-naam">Cladding</h3>
+            <p class="uitv-tekst">Cladding around the container, for example wooden matting.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- ================= ONDERDEEL-MODALS ================= -->
-    <dialog class="case-modal" id="modal-tech-composteerruimte" aria-labelledby="modal-tech-composteerruimte-title">
-      <div class="case-modal-inner">
-        <button class="case-close" type="button" aria-label="Close window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
-        <div class="case-media"><img src="../assets/photos/tech-composteerruimte.jpg" alt="The container with all the technology on board" /></div>
-        <div class="case-content">
-          <p class="eyebrow">Composting chamber</p>
-          <h3 class="case-title" id="modal-tech-composteerruimte-title">Maximum composting space in 30 m²</h3>
-          <p class="case-lead">The whole container is composting space. It takes 55 m³ of organic material per cycle, on a footprint of just 30 m². Under controlled conditions of temperature, moisture and air the process runs evenly, which gives both steady heat production and high-grade compost.</p>
-          <ul class="case-bullets">
-            <li>55 m³ per cycle on a 30 m² footprint</li>
-            <li>Controlled conditions, so an even process</li>
-            <li>Steady, continuous heat</li>
-            <li>High-grade, even compost</li>
-          </ul>
-        </div>
-      </div>
-    </dialog>
-
-    <dialog class="case-modal" id="modal-tech-warmtewisselaar" aria-labelledby="modal-tech-warmtewisselaar-title">
-      <div class="case-modal-inner">
-        <button class="case-close" type="button" aria-label="Close window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
-        <div class="case-media"><img src="../assets/photos/tech-warmtewisselaar.jpg" alt="The heat exchanger with the ductwork at the top of the machine section" width="1702" height="941" /></div>
-        <div class="case-content">
-          <p class="eyebrow">Heat exchanger</p>
-          <h3 class="case-title" id="modal-tech-warmtewisselaar-title">Harvesting heat that would otherwise be lost</h3>
-          <p class="case-lead">The heat exchanger captures the heat released by composting and transfers it from air to water for your building. One system delivers <strong>30 to 45 kW of heat</strong>, while using <strong>no more than 1 kW of electricity</strong> itself. A continuous heat source with no gas connection and no heavy electrical connection.</p>
-          <ul class="case-bullets">
-            <li>Delivers 30 to 45 kW of heat per system</li>
-            <li>Uses no more than 1 kW of electricity itself</li>
-            <li>Continuous heat, all year round. Composting heat converted into hot water</li>
-            <li>No gas or heavy grid connection needed, four systems run off one socket</li>
-          </ul>
-        </div>
-      </div>
-    </dialog>
-
-    <dialog class="case-modal" id="modal-tech-beluchting" aria-labelledby="modal-tech-beluchting-title">
-      <div class="case-modal-inner">
-        <button class="case-close" type="button" aria-label="Close window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
-        <div class="case-media"><img src="../assets/photos/tech-beluchting.jpg" alt="The aeration system and air pump in the machine section" /></div>
-        <div class="case-content">
-          <p class="eyebrow">Aeration</p>
-          <h3 class="case-title" id="modal-tech-beluchting-title">Air drives the whole process</h3>
-          <p class="case-lead">Good composting stands or falls with air. The aeration draws it evenly through the entire compost mass, so the right oxygen and moisture balance is reached everywhere, with no dead spots. That gives you a fast, low-odour process and consistent, high-grade compost.</p>
-          <ul class="case-bullets">
-            <li>Air is spread evenly through the entire compost mass</li>
-            <li>The right oxygen and moisture balance everywhere, so a faster process</li>
-            <li>Even composting, no dead spots</li>
-            <li>Less odour, higher compost quality</li>
-          </ul>
-        </div>
-      </div>
-    </dialog>
-
-    <dialog class="case-modal" id="modal-tech-regeling" aria-labelledby="modal-tech-regeling-title">
-      <div class="case-modal-inner">
-        <button class="case-close" type="button" aria-label="Close window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
-        <div class="case-media"><img src="../assets/photos/tech-regeling.jpg" alt="The control system and technology in the machine section" /></div>
-        <div class="case-content">
-          <p class="eyebrow">Control system</p>
-          <h3 class="case-title" id="modal-tech-regeling-title">Monitored and adjusted remotely</h3>
-          <p class="case-lead">The control system monitors temperature and process automatically and adjusts remotely where needed. The system runs steadily with minimal attention, and you can set the cycle from one month to six months, matched to your residual streams and heat demand. The electrical installation is also <strong>SCOPE 10 certified for fire safety</strong>.</p>
-          <ul class="case-bullets">
-            <li>Monitored and adjusted automatically</li>
-            <li>No daily checks, no dedicated operator</li>
-            <li>Controllable remotely</li>
-            <li>Adjustable cycle of one to six months</li>
-            <li>SCOPE 10 fire safety certification</li>
-            <li>Stable and reliable</li>
-          </ul>
-        </div>
-      </div>
+    <!-- Foto groot: dezelfde lightbox als op de praktijkvoorbeelden -->
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+      <button class="lightbox-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img class="lightbox-img" src="" alt="" />
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </dialog>
 
   </main>
 
-  <!-- CTA BAND -->
-  <section class="cta-band">
+  <!-- ================= AFSLUITER ================= -->
+  <section class="cta-band cta-band--twee">
     <div class="container">
-      <h2>Curious what the system would deliver for you?</h2>
-      <p>We are glad to think along with you about your heat demand and the residual streams you have. No obligation.</p>
-      <a href="index.html#contact" class="btn btn-primary">Book a call</a>
+      <h2>Stop paying for heat.<br />Use your own residues.</h2>
+      <p>Work out what a module would deliver for your business, or discuss your situation with us.</p>
+      <div class="cta-acties">
+        <a href="index.html#calculator" class="btn btn-primary">Calculate your saving</a>
+        <a href="index.html#contact" class="btn btn-light">Book a call</a>
+      </div>
     </div>
   </section>
 
@@ -350,9 +417,5 @@
   </footer>
 
   <script src="../script.js?v=103" defer></script>
-  <script type="importmap">
-  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-  </script>
-  <script type="module" src="../scene-model.js?v=13"></script>
 </body>
 </html>

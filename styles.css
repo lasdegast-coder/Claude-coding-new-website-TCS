@@ -1931,7 +1931,7 @@ a.partner-logo:hover { opacity: .7; }
 .uitv-naam { margin-top: 16px; font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; line-height: 1.25; color: var(--forest-800); }
 .uitv-tekst { margin-top: 4px; color: var(--text-muted); font-size: .97rem; line-height: 1.5; }
 
-.cta-band--twee h2 { line-height: 1.16; }
+.cta-band h2 { line-height: 1.16; text-wrap: balance; }
 .cta-acties { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-5); }
 .cta-band .cta-acties .btn { margin-top: 0; }
 
