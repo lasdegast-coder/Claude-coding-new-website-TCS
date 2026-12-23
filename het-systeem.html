@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=112" />
+  <link rel="stylesheet" href="styles.css?v=113" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -255,18 +255,18 @@
 
           <div class="hero-actions reveal" data-reveal>
             <a href="index.html#calculator" class="btn btn-primary">Bereken uw besparing</a>
-            <button type="button" class="btn btn-ghost levert-film" data-video-open>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              Bekijk de film
-            </button>
           </div>
+          <ul class="levert-films reveal" data-reveal>
+            <li><button type="button" data-video-open data-yt="743Nb_wSByc"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><strong>De installatie bij het HIC</strong> &middot; film van 1:49</span></button></li>
+            <li><button type="button" data-video-open><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><strong>Hoe het systeem werkt</strong> &middot; uitleg in 1:30</span></button></li>
+          </ul>
         </div>
 
         <div class="levert-media reveal" data-reveal>
-          <button class="levert-foto hero-video" type="button" data-video-open aria-label="Film afspelen: hoe het systeem werkt">
+          <button class="levert-foto hero-video" type="button" data-video-open data-yt="743Nb_wSByc" aria-label="Film afspelen: de installatie bij het HortiScience Innovation Center">
             <img src="assets/photos/video-poster.jpg" alt="De container bij het HortiScience Innovation Center" loading="lazy" width="1600" height="900" />
             <span class="hero-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="hero-video-label">Bekijk de film &middot; 1:30</span>
+            <span class="hero-video-label">Bekijk de film &middot; 1:49</span>
           </button>
           <p class="levert-bijschrift">De installatie bij het HortiScience Innovation Center</p>
         </div>
@@ -276,10 +276,13 @@
     <!-- ================= 4. OP UW TERREIN ================= -->
     <section class="section terrein" id="terrein">
       <div class="container terrein-inner">
-        <figure class="system-photo system-photo--main terrein-foto reveal" data-reveal>
-          <img src="assets/photos/modulair-verplaatsbaar.jpg" alt="De module wordt met een kraan van de vrachtwagen getild" loading="lazy" width="1500" height="1000" />
-          <figcaption>De module komt per kraan aan en is binnen enkele uren klaar voor gebruik.</figcaption>
-        </figure>
+        <div class="terrein-duo reveal" data-reveal>
+          <div class="terrein-duo-beeld">
+            <figure class="terrein-duo-a"><img src="assets/photos/terrein-plaatsing-1.jpg" alt="De module hangt aan de kraan van een vrachtwagen op het erf van een boerderij" loading="lazy" width="1320" height="880" /></figure>
+            <figure class="terrein-duo-b"><img src="assets/photos/terrein-plaatsing-2.jpg" alt="De module wordt met een kraan naast een kas gezet, met de installatiekast in beeld" loading="lazy" width="1040" height="780" /></figure>
+          </div>
+          <p class="terrein-duo-bij">De module komt per kraan aan en is binnen enkele uren klaar voor gebruik.</p>
+        </div>
 
         <div class="terrein-copy">
           <div class="section-head section-head--left reveal" data-reveal>
@@ -327,7 +330,7 @@
         <ul class="uitv-rij reveal" data-reveal>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="assets/photos/uitvoering-standaard-groot.jpg" aria-label="Vergroot foto: de standaard uitvoering">
-              <img src="assets/photos/uitvoering-standaard.jpg" alt="De witte module, gezien vanaf de kant van de installatiekast" loading="lazy" width="880" height="660" />
+              <img src="assets/photos/uitvoering-standaard.jpg" alt="De witte module, gezien vanaf de kant van de installatiekast" loading="lazy" width="900" height="600" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Standaard</h3>
@@ -335,7 +338,7 @@
           </li>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="assets/photos/uitvoering-coating-groot.jpg" aria-label="Vergroot foto: de uitvoering met coating">
-              <img src="assets/photos/uitvoering-coating.jpg" alt="De module in mat donkergroen, met een witte installatiekast" loading="lazy" width="880" height="660" />
+              <img src="assets/photos/uitvoering-coating.jpg" alt="De module in mat donkergroen, met een witte installatiekast" loading="lazy" width="900" height="600" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Coating</h3>
@@ -343,7 +346,7 @@
           </li>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="assets/photos/uitvoering-bekleding-groot.jpg" aria-label="Vergroot foto: de uitvoering met bekleding">
-              <img src="assets/photos/uitvoering-bekleding.jpg" alt="Een module met een bekleding van houtmatten langs de zijwand" loading="lazy" width="880" height="660" />
+              <img src="assets/photos/uitvoering-bekleding.jpg" alt="Een module met een bekleding van houtmatten langs de zijwand" loading="lazy" width="900" height="600" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Bekleding</h3>
@@ -381,7 +384,7 @@
     </div>
   </section>
 
-  <!-- Film: dezelfde speler als op de homepage -->
+  <!-- Films: de film van het HortiScience Innovation Center (YouTube) en de uitleg (eigen bestand), in hetzelfde venster -->
   <dialog class="video-dialog" id="video-dialog" aria-label="Video">
     <button class="video-dialog-close" type="button" aria-label="Video sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <video controls playsinline preload="none" width="1920" height="1080"
@@ -434,6 +437,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=103" defer></script>
+  <script src="script.js?v=104" defer></script>
 </body>
 </html>

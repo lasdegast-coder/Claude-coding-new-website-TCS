@@ -477,12 +477,29 @@
     });
   });
 
-  /* ---------- Video in de opening: de foto opent de speler in een venster ---------- */
+  /* ---------- Video: de foto of knop opent de speler in een venster ----------
+     Zonder data-yt speelt het eigen filmbestand in het venster. Met data-yt="<id>" laadt de film
+     van YouTube (youtube-nocookie), pas na de klik. */
   const videoDlg = document.getElementById("video-dialog");
   if (videoDlg && videoDlg.showModal) {
     const film = videoDlg.querySelector("video");
+    let frame = null;
     document.querySelectorAll("[data-video-open]").forEach((knop) => {
       knop.addEventListener("click", () => {
+        const yt = knop.dataset.yt;
+        if (yt) {
+          if (film) film.hidden = true;
+          frame = document.createElement("iframe");
+          frame.src = "https://www.youtube-nocookie.com/embed/" + yt + "?autoplay=1&rel=0";
+          frame.title = "Video";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          frame.allowFullscreen = true;
+          videoDlg.appendChild(frame);
+          videoDlg.showModal();
+          lockScroll(true);
+          return;
+        }
+        if (!film) return;
         // het startbeeld pas ophalen bij de eerste klik, niet bij het laden van de pagina
         if (!film.poster && film.dataset.poster) film.poster = film.dataset.poster;
         videoDlg.showModal();
@@ -494,8 +511,12 @@
     videoDlg.querySelector(".video-dialog-close").addEventListener("click", () => videoDlg.close());
     // klik naast de speler sluit het venster
     videoDlg.addEventListener("click", (e) => { if (e.target === videoDlg) videoDlg.close(); });
-    // bij sluiten pauzeren, zodat het geluid stopt
-    videoDlg.addEventListener("close", () => { film.pause(); lockScroll(false); });
+    // bij sluiten stoppen, zodat het geluid stopt
+    videoDlg.addEventListener("close", () => {
+      if (frame) { frame.remove(); frame = null; }
+      if (film) { film.pause(); film.hidden = false; }
+      lockScroll(false);
+    });
   }
 })();
 

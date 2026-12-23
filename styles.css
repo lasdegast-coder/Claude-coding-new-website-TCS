@@ -377,7 +377,8 @@ textarea:focus-visible {
 
 .video-dialog { width: min(1100px, 94vw, calc((100vh - 140px) * 16 / 9)); max-width: none; height: fit-content; margin: auto; inset: 0; padding: 0; border: 0; background: transparent; overflow: visible; }
 .video-dialog::backdrop { background: rgba(18,32,25,.84); }
-.video-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-lg); box-shadow: var(--sh-lg); }
+.video-dialog video, .video-dialog iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 0; border-radius: var(--r-lg); box-shadow: var(--sh-lg); }
+.video-dialog video[hidden] { display: none; }
 .video-dialog-close {
   position: absolute; z-index: 2; top: -54px; right: 0; width: 42px; height: 42px; border: 0; border-radius: 50%;
   background: rgba(255,255,255,.94); color: var(--forest-800); display: grid; place-items: center; cursor: pointer;
@@ -1909,10 +1910,25 @@ a.partner-logo:hover { opacity: .7; }
 .levert-foto { position: relative; display: block; aspect-ratio: 4 / 3; border: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-lg); background: var(--forest-100); }
 .levert-foto img { width: 100%; height: 100%; object-fit: cover; }
 .levert-bijschrift { margin-top: 14px; font-size: .88rem; color: var(--text-muted); }
+/* de twee films onder de knop: de film van het HIC en de uitleg */
+.levert-films { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.levert-films li { border-bottom: 1px solid var(--line); }
+.levert-films button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border: 0; background: none; font: inherit; font-size: .97rem; line-height: 1.4; color: var(--text-muted); text-align: left; cursor: pointer; }
+.levert-films button svg { flex: none; width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--forest-800); color: #fff; }
+.levert-films strong { font-weight: 600; color: var(--forest-800); }
+.levert-films button:hover strong { text-decoration: underline; }
+.levert-films button:focus-visible { outline: 3px solid var(--ember-400); outline-offset: 3px; border-radius: 6px; }
 
 /* 4. Op uw terrein */
 .terrein-inner { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-.terrein-foto { aspect-ratio: 4 / 3; }
+/* twee foto's schuin over elkaar: de brede achter, de kleinere ervoor, met het bijschrift linksonder */
+.terrein-duo, .terrein-duo-beeld { position: relative; }
+.terrein-duo-beeld::before { content: ""; display: block; padding-top: 82%; }
+.terrein-duo figure { position: absolute; margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-lg); }
+.terrein-duo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.terrein-duo-a { left: 0; top: 0; width: 78%; aspect-ratio: 3 / 2; }
+.terrein-duo-b { right: 0; bottom: 0; width: 56%; aspect-ratio: 4 / 3; outline: 7px solid var(--bg); }
+.terrein-duo-bij { position: absolute; left: 0; bottom: 0; margin: 0; width: 40%; font-size: .88rem; line-height: 1.45; color: var(--text-muted); }
 .terrein-lijst { margin: 0; border-top: 1px solid var(--line-strong); }
 .terrein-lijst li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .terrein-lijst svg { color: var(--green-500); margin-top: 4px; }
@@ -1926,7 +1942,7 @@ a.partner-logo:hover { opacity: .7; }
 /* Afsluiter: twee knoppen naast elkaar */
 /* 5. De buitenkant naar keuze: drie foto's naast elkaar; een klik opent de foto groot (de lightbox van de praktijkvoorbeelden) */
 .uitv-rij { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-6); }
-.uitv-foto { display: block; width: 100%; border-radius: var(--r-lg); }
+.uitv-foto { display: block; width: 100%; border-radius: var(--r-lg); aspect-ratio: 3 / 2; }   /* platter dan 4:3, zodat elke container helemaal in beeld is */
 .uitv .gallery-zoom { opacity: 1; transform: none; }   /* het teken voor vergroten staat er altijd, ook op een telefoon */
 .uitv-naam { margin-top: 16px; font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; line-height: 1.25; color: var(--forest-800); }
 .uitv-tekst { margin-top: 4px; color: var(--text-muted); font-size: .97rem; line-height: 1.5; }
@@ -1958,7 +1974,8 @@ a.partner-logo:hover { opacity: .7; }
   .warmte-blokken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .levert-inner, .terrein-inner { grid-template-columns: 1fr; }
   /* op uw terrein: eerst de kop, dan de foto */
-  .terrein-foto { order: 2; }
+  .terrein-duo { order: 2; }
+  .terrein-duo-bij { position: static; width: auto; margin-top: 14px; }
 }
 @media (max-width: 760px) {
   /* telefoon: een hoger podium, zodat de knoppen boven en de schuif onder het systeem passen; in de kaart staat de kop boven de tekst */

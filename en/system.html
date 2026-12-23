@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=112" />
+  <link rel="stylesheet" href="../styles.css?v=113" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -255,11 +255,19 @@
 
           <div class="hero-actions reveal" data-reveal>
             <a href="index.html#calculator" class="btn btn-primary">Calculate your saving</a>
+            <button type="button" class="btn btn-ghost levert-film" data-video-open data-yt="743Nb_wSByc">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch the film
+            </button>
           </div>
         </div>
 
         <div class="levert-media reveal" data-reveal>
-          <div class="levert-foto"><img src="../assets/photos/video-poster.jpg" alt="The container at the HortiScience Innovation Center" loading="lazy" width="1600" height="900" /></div>
+          <button class="levert-foto hero-video" type="button" data-video-open data-yt="743Nb_wSByc" aria-label="Play film: the installation at the HortiScience Innovation Center">
+            <img src="../assets/photos/video-poster.jpg" alt="The container at the HortiScience Innovation Center" loading="lazy" width="1600" height="900" />
+            <span class="hero-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="hero-video-label">Watch the film &middot; 1:49</span>
+          </button>
           <p class="levert-bijschrift">The installation at the HortiScience Innovation Center</p>
         </div>
       </div>
@@ -268,10 +276,13 @@
     <!-- ================= 4. OP UW TERREIN ================= -->
     <section class="section terrein" id="terrein">
       <div class="container terrein-inner">
-        <figure class="system-photo system-photo--main terrein-foto reveal" data-reveal>
-          <img src="../assets/photos/modulair-verplaatsbaar.jpg" alt="The module being lifted off the lorry by crane" loading="lazy" width="1500" height="1000" />
-          <figcaption>The module arrives by crane and is connected within hours.</figcaption>
-        </figure>
+        <div class="terrein-duo reveal" data-reveal>
+          <div class="terrein-duo-beeld">
+            <figure class="terrein-duo-a"><img src="../assets/photos/terrein-plaatsing-1.jpg" alt="The module hanging from a lorry crane in a farmyard" loading="lazy" width="1320" height="880" /></figure>
+            <figure class="terrein-duo-b"><img src="../assets/photos/terrein-plaatsing-2.jpg" alt="The module being set down beside a greenhouse by crane, with the plant cabinet in view" loading="lazy" width="1040" height="780" /></figure>
+          </div>
+          <p class="terrein-duo-bij">The module arrives by crane and is connected within hours.</p>
+        </div>
 
         <div class="terrein-copy">
           <div class="section-head section-head--left reveal" data-reveal>
@@ -319,7 +330,7 @@
         <ul class="uitv-rij reveal" data-reveal>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="../assets/photos/uitvoering-standaard-groot.jpg" aria-label="Enlarge photo: the standard finish">
-              <img src="../assets/photos/uitvoering-standaard.jpg" alt="The white module, seen from the plant-cabinet end" loading="lazy" width="880" height="660" />
+              <img src="../assets/photos/uitvoering-standaard.jpg" alt="The white module, seen from the plant-cabinet end" loading="lazy" width="900" height="600" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Standard</h3>
@@ -327,7 +338,7 @@
           </li>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="../assets/photos/uitvoering-coating-groot.jpg" aria-label="Enlarge photo: the coated finish">
-              <img src="../assets/photos/uitvoering-coating.jpg" alt="The module in matt dark green, with a white plant cabinet" loading="lazy" width="880" height="660" />
+              <img src="../assets/photos/uitvoering-coating.jpg" alt="The module in matt dark green, with a white plant cabinet" loading="lazy" width="900" height="600" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Coating</h3>
@@ -335,7 +346,7 @@
           </li>
           <li class="uitv-optie">
             <button class="gallery-item uitv-foto" type="button" data-full="../assets/photos/uitvoering-bekleding-groot.jpg" aria-label="Enlarge photo: the clad finish">
-              <img src="../assets/photos/uitvoering-bekleding.jpg" alt="A module with wooden matting along the side wall" loading="lazy" width="880" height="660" />
+              <img src="../assets/photos/uitvoering-bekleding.jpg" alt="A module with wooden matting along the side wall" loading="lazy" width="900" height="600" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             </button>
             <h3 class="uitv-naam">Cladding</h3>
@@ -372,6 +383,11 @@
       </div>
     </div>
   </section>
+
+  <!-- Films: de film van het HortiScience Innovation Center (YouTube) en de uitleg (eigen bestand), in hetzelfde venster -->
+  <dialog class="video-dialog" id="video-dialog" aria-label="Video">
+    <button class="video-dialog-close" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </dialog>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -416,6 +432,6 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=103" defer></script>
+  <script src="../script.js?v=104" defer></script>
 </body>
 </html>
