@@ -581,6 +581,7 @@
   };
 
   // ---- weergave ----
+  let uitkomstNu = null;
   function render() {
     sync();
     // Doorcomposteren alleen aanzetten als het over de levensduur meer oplevert.
@@ -675,7 +676,7 @@
     lines.push(`<li class="neg"><span>${T.onderhoud}</span><span>${minus(r.onderhoud)}</span></li>`);
     lines.push(`<li class="total"><span>${T.besparing}</span><span>${euro(r.jaarBesparing)}</span></li>`);
 
-    out.innerHTML = `
+    const uitkomst = `
       <div class="roi-headline">
         <span class="roi-label">${T.terugverdientijd}</span>
         <span class="roi-big">${paybackTxt}</span>
@@ -692,6 +693,9 @@
       <p class="roi-note">${[T.noteBasis, eia ? T.noteEiaZin : '', eia ? T.noteSubsidie : T.noteSubsidieKan].filter(Boolean).join('<br>')}${restNote}</p>
       <a class="btn btn-primary btn-block" href="#contact">${T.cta}</a>
     `;
+    // Alleen vervangen als de uitkomst is veranderd. Een veld verlaten rekent opnieuw: zou de knop dan
+    // opnieuw worden gemaakt terwijl de bezoeker erop klikt, dan gebeurt er bij die klik niets.
+    if (uitkomst !== uitkomstNu) { out.innerHTML = uitkomst; uitkomstNu = uitkomst; }
   }
 
   /* -----------------------------------------------------------------
